@@ -1,0 +1,84 @@
+{
+  "paper": {
+    "doi": "10.32614/RJ-2022-020",
+    "slug": "palmer-penguins",
+    "title": "Palmer Archipelago Penguins Data in the palmerpenguins R Package - An Alternative to Anderson's Irises",
+    "authors": "Allison M. Horst, Alison Presmanes Hill, and Kristen B. Gorman",
+    "year": 2022
+  },
+  "claim": {
+    "key": "palmerpenguins-bill-dimensions",
+    "title": "The bill length–depth trend reverses when species are pooled",
+    "statement": "In the Palmer Penguins observations, bill depth decreases with bill length when species are pooled and increases with bill length within each of the three species.",
+    "locator": "Figure 5 and the preceding paragraph"
+  },
+  "bundle": {
+    "id": "penguins-bill-dimensions-v1",
+    "version": "1",
+    "archive_name": "OSINQ-Phase-1-Pilot.zip",
+    "archive_sha256": "ea7463222174486bf6c9774f874a759a7370514f5a2c37997a89cea9b23cf29c",
+    "archive_bytes": 7329,
+    "source_doi": "10.5281/zenodo.3960218",
+    "source_commit": "e5bfd5f2c7da95b0823e9501b9013eb2ef124fa7",
+    "source_sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+    "manifest": {
+      "result_origin": "Computed by the bundle preparer using the pinned CSV",
+      "method": "Ordinary least squares with an intercept, using bill length as the predictor and bill depth as the response. Fit once across all complete pairs and once per species. Drop a row only if one of the two measurements is missing.",
+      "requested_scope": "full_rerun",
+      "unit": "mm/mm",
+      "resources": "Python 3.10 or later. The standard-library runner downloads the pinned CSV or accepts its exact local copy.",
+      "evidence_license": "MIT for the pilot code. The source package describes the original data as CC0.",
+      "decimal_places": 8,
+      "compare_counts": true,
+      "reported_assertion": "pass",
+      "outcomes": [
+        {
+          "key": "slope_pooled",
+          "label": "All species pooled",
+          "value": -0.08502128,
+          "n": 342
+        },
+        {
+          "key": "slope_adelie",
+          "label": "Adélie",
+          "value": 0.17883435,
+          "n": 151
+        },
+        {
+          "key": "slope_chinstrap",
+          "label": "Chinstrap",
+          "value": 0.22221172,
+          "n": 68
+        },
+        {
+          "key": "slope_gentoo",
+          "label": "Gentoo",
+          "value": 0.20484434,
+          "n": 123
+        }
+      ],
+      "conditions": [
+        {
+          "outcome": "slope_pooled",
+          "operator": "<",
+          "threshold": 0
+        },
+        {
+          "outcome": "slope_adelie",
+          "operator": ">",
+          "threshold": 0
+        },
+        {
+          "outcome": "slope_chinstrap",
+          "operator": ">",
+          "threshold": 0
+        },
+        {
+          "outcome": "slope_gentoo",
+          "operator": ">",
+          "threshold": 0
+        }
+      ]
+    }
+  }
+}

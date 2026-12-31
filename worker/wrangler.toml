@@ -1,0 +1,29 @@
+name = "osinq-support"
+main = "src/index.js"
+compatibility_date = "2026-12-29"
+workers_dev = false
+preview_urls = false
+
+routes = [{ pattern = "support.osinq.org", custom_domain = true }]
+
+[vars]
+SUPPORT_ORIGIN = "https://support.osinq.org"
+SITE_ORIGIN = "https://osinq.org"
+ORCID_ENVIRONMENT = "production"
+CONTACT_FROM = "contact-form@osinq.org"
+
+[assets]
+directory = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "osinq-support"
+database_id = "fffec206-cb41-41e4-b53b-e5758c35d854"
+migrations_dir = "migrations"
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["contact-form@osinq.org"]
+
+[observability]
+enabled = false

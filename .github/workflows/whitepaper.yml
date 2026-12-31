@@ -1,0 +1,41 @@
+name: Build whitepaper
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: Compile PDF preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-pictures lmodern
+
+      - name: Compile whitepaper
+        run: |
+          latexmk -norc -pdf -pdflatex='pdflatex -no-shell-escape %O %S' \
+            -interaction=nonstopmode -halt-on-error -file-line-error \
+            -outdir=build docs/whitepaper/OSINQ-Whitepaper.tex
+
+      - name: Upload PDF preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: whitepaper-preview
+          path: build/OSINQ-Whitepaper.pdf
+          if-no-files-found: error
+          retention-days: 14

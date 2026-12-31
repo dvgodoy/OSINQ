@@ -1,0 +1,764 @@
+% Original whitepaper content (c) 2026 Daniel Voigt Godoy, CC BY 4.0.
+% Credit Daniel Voigt Godoy and OSINQ Network and indicate changes.
+% https://creativecommons.org/licenses/by/4.0/
+% OSINQ technical whitepaper. Self-contained source, no external assets.
+% Build with latexmk -pdf OSINQ-Whitepaper-v0.3.tex or run pdflatex twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage[table]{xcolor}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec,fancyhdr}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+\definecolor{Pine}{HTML}{17392F}
+\definecolor{Green}{HTML}{2A614C}
+\definecolor{Muted}{HTML}{425A51}
+\definecolor{Mint}{HTML}{E8F0E7}
+\definecolor{Paper}{HTML}{F5F6F1}
+\definecolor{Rust}{HTML}{9F412D}
+\hypersetup{
+  colorlinks=true, linkcolor=Green, citecolor=Rust, urlcolor=Green,
+  pdftitle={OSINQ Network: Open infrastructure for scientific verification},
+  pdfauthor={Daniel Voigt Godoy},
+  pdfsubject={Technical whitepaper and implementation roadmap}
+}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{Pine} OSINQ NETWORK}
+\fancyhead[R]{\small\sffamily\color{Muted} Technical whitepaper}
+\fancyfoot[L]{\small\sffamily\color{Muted} v0.3 \enspace / \enspace Discussion draft}
+\fancyfoot[R]{\small\sffamily\color{Pine}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{Pine}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{Pine}}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{Pine}}{\thesubsubsection}{.65em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.58em plus .13em minus .08em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.16}
+\setlist{itemsep=.24em,topsep=.23em,leftmargin=*}
+\setcounter{tocdepth}{1}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\term}[1]{\texttt{#1}}
+\newcommand{\EUR}{\mbox{EUR}}
+\newcommand{\sectionlink}[1]{Section~\ref{#1}}
+\lstset{basicstyle=\small\ttfamily,backgroundcolor=\color{Paper},
+  frame=single,rulecolor=\color{Mint},breaklines=true,
+  columns=fullflexible,showstringspaces=false,keepspaces=true,
+  aboveskip=.75em,belowskip=.75em}
+\tikzset{flow/.style={draw=Green,rounded corners=3pt,fill=Mint,
+  text=Pine,align=center,font=\small\sffamily\bfseries,text width=29mm,
+  minimum height=13mm,inner sep=3pt},
+  connector/.style={-{Stealth[length=2mm]},thick,draw=Green}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\sffamily
+{\color{Green}\bfseries\large OSINQ NETWORK\par}
+{\color{Muted}Open Scientific Inquiry Network\par}
+\vspace{19mm}
+{\color{Pine}\bfseries\fontsize{35}{39}\selectfont Open infrastructure for\\[2pt]scientific verification\par}
+\vspace{6mm}
+{\color{Green}\fontsize{15}{20}\selectfont Technical whitepaper and implementation roadmap\par}
+\vspace{6mm}
+{\color{Pine}\bfseries Daniel Voigt Godoy\par}
+{\color{Muted}Founder and Technical Architect, OSINQ Network\par}
+\vspace{4mm}
+{\color{Green}\rule{\textwidth}{1.2pt}\par}
+\vspace{6mm}
+{\color{Muted}Version 0.3 \enspace / \enspace Discussion draft \enspace / \enspace 30 December 2026\par}
+\vspace{14mm}
+{\large\bfseries\color{Pine} Abstract\par}
+\vspace{1mm}
+\begin{minipage}{.92\textwidth}
+\normalfont
+Scientific results can circulate widely while the evidence needed to evaluate them remains difficult to find. OSINQ proposes a network for registering work, commissioning independent checks, and linking the resulting reports to the claims and versions they actually address. Publication and reading remain free. Service credits, provider-mediated payments, and pooled funding would compensate defined verification tasks, with public accounting and independent audit. For an unpublished submission, a proposed mandatory first-round blinding protocol would protect the review from avoidable identity cues and ensure that cleared evidence, credit, and completed reports are released after review, whatever the verdict. The public pilot takes a smaller first step using already attributed research and is documented in a separate appendix. The paper sets out the technical and governance design and the evidence needed before expanding each part of the service.
+\end{minipage}
+\vfill
+{\color{Muted}\small
+Copyright 2026 Daniel Voigt Godoy. Licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0},
+except where otherwise noted.\par
+Credit Daniel Voigt Godoy and OSINQ Network, link to the license, and indicate changes.\par
+Project site \enspace \href{https://osinq.org/}{osinq.org}\par}
+\end{titlepage}
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+
+\section*{Executive summary}
+\phantomsection
+\addcontentsline{toc}{section}{Executive summary}
+A researcher can write and share a result without first securing an independent review. The review depends on someone having the time and expertise to examine the evidence. Scientific publishing often asks one decision to serve both purposes, which makes the fate of a paper depend on how much verification an editor can arrange and how a venue interprets it. OSINQ proposes to keep communication open and make verification a visible, compensable contribution in its own right. Each report would explain what someone checked, which version they checked, and how the work bears on a particular claim.
+
+\begin{itemize}
+\item \textbf{Keep publication open.} Researchers can register an unassessed version, publish elsewhere, and revise their record. A timestamp preserves the history of a contribution while leaving other teams free to pursue the same question.
+\item \textbf{Protect the first formal review from avoidable identity cues.} In the proposed blinded workflow, a steward screens conflicts privately and provides a neutral evidence bundle. Once the initial reports are final, OSINQ releases the cleared evidence and attribution under the terms agreed at intake, whatever the findings.
+\item \textbf{Compensate completed verification.} Credits, cash, grants, or crowdfunding can fund an agreed task. Independent assignment and acceptance criteria protect the scientific verdict from the preferences of whoever pays.
+\item \textbf{Publish accounts that can be audited.} Everyone can inspect aggregate flows and signed corrections. Authorized independent auditors can trace the underlying transactions while identities and individual payment details stay restricted.
+\item \textbf{Credit contributions that others can inspect.} An exact evidence version and a citable assessment give readers a way to follow a result. A compact portfolio can show who reproduced it, who corrected it, and which subsequent projects used it.
+\item \textbf{Build where researchers already work.} Repositories retain custody, and identifiers and exports preserve links across institutions. The first public pilot tests this connection on already attributed research. Its operating details appear in Appendix~\ref{app:publicpilot}.
+\end{itemize}
+
+\textbf{Design status.} The site presents the broader proposal \cite{osinq}. The public-bundles software and its initial example have been prepared and tested locally. The live repository round trip and independent public assessments are pending. The blinded service, commissioned assignments, payment programs, and federation remain proposals. Budgets, prices, and evaluation thresholds in this paper are planning illustrations.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Why change scientific publishing?}
+Journals coordinate reviews, preserve and edit papers, and help readers find work worth their attention. The difficulty comes when a single decision about venue also determines access and becomes a proxy for the quality of a person's work. In one historical bibliometric dataset the five largest publishers accounted for more than half of indexed papers in 2013 \cite{lariviere}. An estimate put worldwide journal review labor at over 100 million hours in 2020 \cite{aczel}, while a controlled computer science conference study found that visible authorship favored some prestigious authors and affiliations \cite{tomkins}. These observations make the case for portable records, a budget for verification, and reviewer procedures that limit avoidable exposure to prestige cues.
+
+AI changes how much work can reach that system and how easy it is to produce a fluent response. A study of four AI conferences estimated substantial LLM modification in 6.5--16.9\% of review text, depending on venue. The estimate concerned text modification, so questions about quality and misconduct still require their own evidence \cite{liang}. The same tools can help locate references, compare a protocol with a report, or suggest a test. OSINQ would judge that assistance by the evidence it produces, the time it saves, and the errors it introduces or misses.
+
+\begin{longtable}{@{}L{.27\textwidth}L{.39\textwidth}L{.27\textwidth}@{}}
+\toprule
+\textbf{Failure mode} & \textbf{Design response} & \textbf{What remains to test}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Failure mode} & \textbf{Design response} & \textbf{What remains to test}\\
+\midrule
+\endhead
+Subscription and author fees, concentrated ownership & Free registration and reading. Open exports and repository custody. Shared budgets for review and preservation. & Whether funding and preservation remain stable at scale.\\
+Prestige bias, favoritism, and opaque reviewer selection & Mandatory initial author blinding, private conflict checks, randomized assignment among qualified peers, and accountable reports. & Frequency of recognition and residual exposure to prestige cues.\\
+Unpaid and overloaded reviewers & Scoped, compensable tasks and credit for substantive work. Evidence-specific reports can be reused. & Completion, quality, cost, and distribution of work.\\
+Delays, repeated reviews, and binary decisions & Review specific claims and versions. Preserve corrections and disputes. Publish without a scientific approval gate. & How often an existing assessment remains useful across venues or versions.\\
+Impact factors, output counts, and citation rings & Use capped portfolios and traceable contributions. Discount unsupported or coordinated reuse signals. & Whether institutions actually adopt the new evidence and how people game it.\\
+Novelty bias, selective reporting, and fragmented outputs & Timestamp protocols, distinguish confirmatory and exploratory work, surface negative results, and group project outputs. & Whether benefits generalize across fields and resource levels.\\
+Fabrication, paper mills, and hidden evidence & Examine provenance, run targeted and random audits, and offer controlled access. Use separate adjudication for misconduct. & False flags, abuse response times, and audit coverage.\\
+AI-assisted floods and superficial reviewing & Rate limits, duplicate grouping, and structured evidence checks. Limit automation's role in high-impact decisions. & Whether screening preserves access for unusual or low-resource submissions.\\
+Corrections and failed replications are hard to find & Typed links between claims, evidence, and later results. Notify downstream dependents and discovery services. & Notification precision and correction uptake.\\
+Visibility follows venue and affiliation & Allow configurable evidence-aware discovery, free access to unreviewed work, and reserved space for overlooked work. & Discovery coverage and disparities in exposure.\\
+\bottomrule
+\end{longtable}
+
+Consider a study whose results turn out to be inconclusive. Reviewing the question and method before the outcomes are known gives that study a way to be evaluated on the strength of its design. A comparison of Registered Reports and conventional psychology articles found different proportions of positive results, providing a reason to test results-blind review in other settings \cite{scheel}. The COPE and STM report on paper mills motivates provenance checks and independent investigation, while DORA and CoARA offer a framework for evaluating contributions on their merits \cite{cope,dora,coara}.
+
+\section{Research objects, claims, and priority}
+\label{sec:objects}
+\subsection{Registration and anti-reservation rule}
+Suppose two teams notice the same pattern. One registers a precise hypothesis on Monday, and the other independently publishes a test on Friday. The timestamp gives the first team a record of what it proposed and when. The second team's evidence earns a place of its own. Both teams remain free to pursue the question, and if one drew directly on the other, the record can acknowledge that influence. Equivalent registrations can be linked without merging their histories. Licensing, ownership, and research ethics continue to govern the underlying work.
+
+Registration earns no service credits or automatic reputation, so submitting a long list of speculative hypotheses yields no reward. A precise formulation, a usable protocol, the first relevant evidence, an independent confirmation, and a documented limitation are different contributions. Each can be recognized through the work that substantiates it. The system records private protocol capture and public disclosure as separate events, since a receipt can establish when a specific version was recorded but cannot establish when someone first examined the data or whether they conceived the idea independently.
+
+\subsection{Records and versions}
+A project can produce a dataset, a workflow, a protocol, and several reports over time. Give the project a stable identifier and give each frozen version its own address, so that a reader can trace what changed and locate the evidence that was available at a particular point. Relationships and status can be updated through explicit events. In a blinded round, reviewers see a neutral identifier while the source and attribution mapping stay restricted. Existing public repository records retain their identifiers and credit, and custodians continue to set the terms for access to sensitive files.
+
+\begin{longtable}{@{}L{.23\textwidth}L{.45\textwidth}L{.25\textwidth}@{}}
+\toprule
+\textbf{Entity} & \textbf{Required content} & \textbf{Identifier}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Entity} & \textbf{Required content} & \textbf{Identifier}\\
+\midrule
+\endhead
+Project and version & Scope, version lineage, contributor roles, provenance, ethics and access metadata, artifact manifest, and declared AI use. Some fields are private until release. & Stable OSINQ project ID and specific version ID. Reuse an existing archival DOI when appropriate.\\
+Claim & A testable statement with scope, outcome, population or setting, conditions, uncertainty, and linked evidence. & Persistent claim ID with a version or a supersession link when meaning changes.\\
+Artifact & Software, protocol, data, report, or other output, with access conditions, rights, version, provenance, and integrity digest when appropriate. & Version-specific DOI where available, with local ID during preparation.\\
+Verification task & Scope, target version and claim, rubric, deadlines, capabilities, funding route, role separation, and dispute terms. & Internal task ID and neutral review ID.\\
+Review or test & Task scope, exact target version, evidence, procedure and environment, result, limitations, attribution choice, and attestations. & Public record ID and DOI for finalized, standalone verification artifacts.\\
+Evidence link & Source and target IDs, relation type, version, locator, declaring contributor, attestation, and dispute state. & Stable link record with event history.\\
+\bottomrule
+\end{longtable}
+
+Every review or reuse record starts from a frozen version. If an analysis changes after review, the original report remains attached to the files the reviewer examined. A decision to carry a finding forward to unchanged material needs its own recorded justification. The register can show whether a study is registered, under assessment, disputed, superseded, or withdrawn, while the evidence fields explain what was actually checked. A design review, a reproduction, and an independent replication can all coexist for the same project. A correction points readers to the replacement, and an exposed file that must be removed can leave a non-identifying public notice where feasible.
+
+\subsection{Evidence relationships}
+A citation can provide context, credit an idea, challenge a finding, or name a source. Each use belongs in the scholarly record. When someone relies on a dataset, executes a workflow, or uses a result as an input, a more specific link can identify the dependency. A DOI resolves the cited object or version, while the link explains what happened and points to the relevant claim or artifact. The same representation can express qualifications, contradictions, corrections, and supersession \cite{force11,softwarecitation}.
+
+A computational reproduction asks whether the same inputs and procedures yield results within stated tolerances. An independent replication goes further by testing the claim with new evidence. Robustness and generalizability raise still other questions, even when the original computation can be reproduced exactly \cite{nas}. In mathematics a reader might inspect a formal statement and its proof, while a qualitative study may need traceability from interpretation to the evidence under its access terms. The evaluation should fit the claim and field.
+
+\section{System architecture and boundaries}
+\label{sec:architecture}
+The broader service can begin with one operator providing a registry, review tools, repository adapters, and separate identity and accounting controls. Over time, independent nodes could take on these responsibilities if public identifiers and portable exports survive a change of operator. Public research objects, private draft material, identity mappings, and settlement data each require their own access rules.
+
+The proposed formal review begins with private intake and ends with credited release, as shown below. The public pilot starts from evidence that is already attributed and archived, so its path is shorter and several reviewers can independently choose the same work. Appendix~\ref{app:publicpilot} describes the implementation.
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[flow] (reg) {Private\\registration};
+\node[flow,right=of reg] (check) {Blinded review\\and checks};
+\node[flow,right=of check] (close) {Reports\\finalized};
+\node[flow,right=of close] (publish) {Release evidence\\and credits};
+\draw[connector] (reg)--(check);
+\draw[connector] (check)--(close);
+\draw[connector] (close)--(publish);
+\end{tikzpicture}
+\end{center}
+
+\begin{longtable}{@{}L{.25\textwidth}L{.68\textwidth}@{}}
+\toprule
+\textbf{Service or role} & \textbf{Responsibility and access}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Service or role} & \textbf{Responsibility and access}\\
+\midrule
+\endhead
+Identity steward & Confirms identifier control and eligible identity or role claims. Maintains account-to-person links and conflict data. Returns minimal eligibility or conflict decisions to matching staff.\\
+Intake and blinding & Captures source versions and access terms. Produces a validated blinded package. Releases cleared metadata only at the permitted stage.\\
+Matching and review & Maintains competence and availability information. Assigns scoped tasks, relays questions, and records signed-off findings under task aliases.\\
+Execution service & Runs named, consented checks against versioned artifacts. Stores restricted outputs separately and publishes cleared findings and reproducibility metadata.\\
+Accounting and payments & Records credit and cash events, integrates a payment provider, and reconciles settlement. Sees only the identity and task details necessary for fulfillment.\\
+Release and commons & Coordinates author attribution, public links and metadata, repository deposits, version history, and evidence exports.\\
+Auditors and appeals panel & Inspect restricted records under scoped access, review reconciliations or moderation decisions, and publish privacy-reviewed conclusions.\\
+\bottomrule
+\end{longtable}
+
+Authority to use a service follows the work a person is doing. A reviewer who authenticates through ORCID can access their own draft, while a steward can inspect identity data when a conflict requires it. Record sensitive access, limit its duration where practical, and require a second authorized role for unmasking or ledger exceptions. Within the service, authenticate requests, scope permissions, and make retries safe. Search, caches, API responses, and errors should expose only the fields cleared for that audience.
+
+\section{Mandatory author blinding}
+\label{sec:blind}
+\subsection{Policy and threat model}
+Author blinding is mandatory within OSINQ for the first formal review of an unpublished submission. An author cannot opt to reveal their affiliation during that round, since those with the most recognizable affiliations would have the strongest reason to do so. OSINQ mediates contact and removes avoidable cues from downloads, messages, and campaign descriptions. When an identifiable preprint enters a formal round, its original posting remains public while the steward records recognition and manages compromised assignments. The separate public route for already published evidence begins with its original authorship visible.
+
+The identity steward needs enough information to check who is eligible and whether an assignment presents a conflict. Reviewers receive the results of those checks without access to the private authorship mapping. When a report is ready to publish, its reviewer can choose a verified pseudonym or sign it. Task-specific aliases are available because a trail of otherwise anonymous observations can identify a specialist in a small field.
+
+\begin{tabularx}{\textwidth}{@{}L{.25\textwidth}YY@{}}
+\toprule
+\textbf{Field} & \textbf{Reviewer view during the first round} & \textbf{Public view after attributed release}\\
+\midrule
+Authors, affiliations, and ORCID iDs & Neutral submission ID. Private conflict decisions come from the steward. & Verified creator roles and approved public identifiers.\\
+Hypothesis and methods & Original scientific meaning, with avoidable attribution cues removed. & Versioned, citable research record.\\
+Data and code & Blinded copies or custodian-controlled access with neutral artifact aliases. & Exact DOI and version links where cleared, with access terms.\\
+Reviewer and sponsor identity & Scoped task aliases. Sponsors have no assignment or report control. & Reviewer pseudonym or voluntary signature and eligible commissioning disclosures.\\
+Individual payments & Only terms and payment status relevant to the reviewer. & Published aggregate financial views.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Intake and generation of blinded artifacts}
+\begin{enumerate}
+\item \textbf{Capture the source and agree on release.} Record authors, affiliations, contributor roles, conflicts, repository references, and a frozen source snapshot before producing the derivative. Agree in advance on the evidence and attribution OSINQ can release at closure, after reviewing licenses, consent, and participant-data conditions.
+\item \textbf{Build a neutral package from an allowlist.} Assign an opaque identifier, re-render manuscripts and figures, remove commit history and institutional paths from source materials, and replace origin links where neutral aliases suffice. Look for identity cues in text, acknowledgments, funding information, document properties, filenames, thumbnails, notebook outputs, logs, and container labels. New files are less likely to carry information hidden beneath visual redaction.
+\item \textbf{Preserve essential information.} Keep the population and site characteristics, scientific assumptions, necessary references, and ethics facts that a reviewer needs. Retain the source identities and licenses in restricted records and credit them correctly on release. Where essential context makes identification possible, document the exposure and apply the conflict and reassignment rules.
+\item \textbf{Check the package before sharing it.} Authors verify scientific fidelity and a separate steward checks for disclosures, using both automated scanners and manual review. Include seeded identifiers and URLs in renderer tests. The mapping from the blinded files to their originals stays in a separate restricted manifest.
+\item \textbf{Serve the frozen package under scoped access.} Relay questions through OSINQ, keeping identifying reply and file metadata out of the reviewer workspace. If data are sensitive, require custodian-approved access and output clearance. Establish author blinding and participant confidentiality as separate controls.
+\end{enumerate}
+
+A named cohort or unusual study site can be essential evidence. If removing it would change what someone can infer from the study, record that recognition is possible and retain the scientific context. In other cases an artifact alias can take the place of an identifying DOI, repository badge, or package name. Readers can use the neutral OSINQ identifier while a round remains in progress, and the original repositories continue to resolve their own records.
+
+\subsection{Conflicts, recognition, and release}
+An initial declaration covers recent collaborations, supervision, financial interests, affiliation, and material competition. The identity steward checks it against reasonably available evidence and explains which published rules apply. Direct supervision, recent coauthorship, or a close shared organizational unit can rule out an assignment. A reviewer who recognizes the authors reports this privately and can recuse without penalty. The steward records the limitations, reassigns the task where useful, and keeps the private mappings restricted.
+
+Before a case goes out for review, the operator needs both the authority and a practical way to publish the exact cleared evidence at closure. Contributors keep custody of their source deposits, while OSINQ can archive or release the frozen package under the agreed terms. Cases without a publishable package stay outside this workflow. For restricted data, the cleared public evidence must describe the approved route for controlled access and identify what a reader can inspect.
+
+Closure criteria, deadlines, and reassignment limits are fixed before review. Each completed report is frozen against the evidence it examined. After the applicable rights and privacy checks, the operator releases the cleared bundle, agreed author credit, and initial reports regardless of whether the findings are favorable, negative, or inconclusive. That release depends on the agreement made at intake, so the authors do not need to publish anything in response to a review. Label unfinished rounds explicitly and retain completed reports and their cleared evidence. A privacy or integrity incident calls for independent escalation, with a record of delays or restrictions that can safely be explained.
+
+Limit retries for vacant assignments and provide a free or pooled initial-review route so delayed public credit does not depend on ability to pay. Subsequent assessments of a version whose authorship is already public can minimize incidental cues and record the earlier disclosure. Throughout the round, candidate pages, logs, indexing, integration webhooks, and external deposits observe the same release boundary. Test a blocked or interrupted release as carefully as a successful one, since a leak can happen before a final page exists.
+
+\section{Verification work, review quality, and AI}
+\label{sec:verification}
+\subsection{Task specification and adjudication}
+A task is useful when a reviewer can tell what question they are being asked, what evidence they may use, and what they are expected to return. A reproduction might specify a workflow, an environment, and tolerances for particular outcomes. A design review might ask whether the stated method can support a defined interpretation. Set deadlines, effort, permitted inputs, confidentiality, compensation, and a completion rubric in advance. The same principles can govern software audits, robustness checks, and replication, with separate approval and oversight for expensive experiments.
+
+For commissioned tasks, filter candidates for expertise, availability, conflicts, and repeated interactions before choosing among them through documented randomization. Where a specialty has too few reviewers, log the exception so the procedure can be audited. Calibrate competence with reference cases, independent spot checks, and specific feedback that relates to the work. Reviewers can appeal qualification or payment decisions, and authors can challenge factual statements or supply a correction. Completed work is judged against the agreed rubric regardless of author response.
+
+\subsection{AI-assisted verification and execution}
+A model can help a reviewer narrow a broad assertion, find where a source supports it, or identify a difference between the protocol and what the authors analyzed. It can suggest code checks, summarize evidence, and assist translation. A consequential finding becomes useful only when someone can point to the exact version and locator, name the inputs and procedure, and show what was observed and how it was validated. Model suggestions therefore enter as leads for repeatable tests or supported specialist judgments. Authors and reviewers disclose material assistance and explain how they checked the output.
+
+A proposed managed runner would isolate untrusted code, start with read-only inputs, use a cleared dependency store, and deny outbound access by default while limiting resources. Protect credentials and review any output that leaves the environment. Papers, notebooks, code comments, and tool results are data, even when they contain instructions addressed to an automated agent. Give automation only the tools needed for the task and reserve release, payout, identity disclosure, and unrelated access decisions for authorized roles. Run confidential work in a custodian-approved environment, and preserve enough information about versions, tolerances, inaccessible inputs, or execution failures for a second person to evaluate the result.
+
+A matching run shows that a result can be reproduced under the tested conditions. Whether the design, data, and interpretation support the claim may still require further evidence, and agreement across several models supplies no independent empirical confirmation. Measure cost per confirmed finding together with missed issues, false flags, and reviewer workload. Stratifying those outcomes can reveal where assistance works unevenly across disciplines, languages, and resource levels.
+
+\subsection{Integrity, corrections, and discovery}
+A reproducible error in a script, a disputed methodological judgment, and an allegation of fabrication each call for a different response. Attach specific findings to the affected version, and send misconduct allegations through private triage with notice, independent adjudication, and appeal. Combine random audits with risk-based checks that can recognize legitimate reuse. When a correction affects a downstream project, notify it with enough detail to decide what needs to be rerun. Discovery can then help readers find unresolved questions, reusable methods, strong evidence, or negative results, using published rules that reserve visibility for overlooked work and keep financial status out of the scientific judgment.
+
+\section{Service credits, reviewer payments, and crowdfunding}
+\label{sec:economy}
+\subsection{One review process, several ways to fund the labor}
+Publication and reading remain free. A payment or allocation buys a defined piece of labor, with a report to show how it was done and what it found. That distinction lets a study receive a paid review without giving its authors a say over who performs the work, what the report concludes, or whether the findings appear. The same completion standard applies to a review funded by an author, a public program, or a pool. Reproductions, integrity audits, replication assessments, and technical curation can all earn rewards when their contribution is defined and assessed.
+
+\begin{tabularx}{\textwidth}{@{}L{.25\textwidth}YY@{}}
+\toprule
+\textbf{Funding route} & \textbf{Who funds the task} & \textbf{What the reviewer receives}\\
+\midrule
+Service credits & Eligible contributors spend credits they earned or received as a subsidy. & Credits issued for accepted work according to the stated schedule.\\
+Direct reviewer payment & An author, sponsor, or program funds the scoped fee through the approved provider. & Cash for completed work under the published terms. The provider handles necessary payee details privately.\\
+Project crowdfunding & Several backers fund one approved task or milestone. & The same fixed compensation as for a comparable individual request.\\
+Pooled verification fund & Grants or membership support reserve tasks for neglected, randomly selected, or high-consequence work. & The scoped credit or cash amount, depending on the task.\\
+\bottomrule
+\end{tabularx}
+
+Before assignment, publish the fee, the share going to the reviewer, and any compute or administration charge. Starter or subsidized credits and a protected lottery give unfunded groups a route to reviews. Since both reviewer time and execution capacity are limited, track who waits, for how long, and how the different funding routes affect fulfillment.
+
+\subsection{Credits and their life cycle}
+One service credit entitles its account holder to request an eligible unit of work under a published pricing schedule. Keep the credits within the program and the account that earned them, with no transfer, cash redemption, resale, yield, or governance rights. The cost of requesting a task and the reward for completing it can differ, provided the terms are fixed before assignment. Review availability, difficulty, and infrastructure demands can then inform future schedules.
+
+Consider a request priced at four credits. While assignment is pending, the journal moves those units from the requester's available balance to their held balance, leaving the total outstanding unchanged. Once the milestone is accepted, the four held units are retired and the reviewer receives a separately authorized award. If the task is canceled under its terms, the requester gets the held units back. Grants, expiry where disclosed, and revocations each have their own journal events and approvals. If an improper award has already been spent, a successful appeal or adjudication can lead to an eligibility restriction or a recorded operator-funded adjustment, without creating an unpayable balance. Issuance should track the work the program can actually fulfill.
+
+Use an append-only journal with integer units and balanced postings, including system accounts for issuance and retirement. If \(S_t\) is the amount of outstanding available and held credit at the close of period \(t\), and \(I_t\), \(B_t\), and \(R_t\) are net issuance, spent credits retired, and revocations or expiries, then
+\[
+S_t = S_{t-1} + I_t - B_t - R_t.
+\]
+Corrections appear as offsets in the appropriate category. An award can combine cash and credit when both are authorized under its budget and terms. Concurrent holds require transactional balance checks, and a unique key for each reviewer, milestone, and award policy makes repeated messages safe to process.
+
+\subsection{Provider-mediated cash payment}
+A provider can support collecting a fee before transferring it to a payee. In this proposal, that is conditional payment release. Actual escrow would require a separately authorized arrangement. Choose the jurisdiction and operating configuration before handling funds, including who acts as merchant of record, performs payee onboarding, handles fees and refunds, and bears tax-reporting and currency obligations. Test-mode transactions and manually reconciled pooled compensation can establish whether the sequence works before the model is opened more widely. Provider documentation illustrates how these responsibilities vary \cite{stripe}.
+
+\begin{enumerate}
+\item Quote the task, acceptance criteria, reviewer pay, applicable charges, cancellation terms, and deadlines. Show any reserves and how they will be handled.
+\item Wait for eligible funding to be confirmed before assigning the work. Finance staff and the provider can see necessary payee details, while the two parties can be shielded from each other's financial identities where rules and provider capabilities support it.
+\item Freeze the delivered report, and have an independent role decide whether it meets the rubric. One approved payout instruction follows for the milestone regardless of the scientific verdict.
+\item Verify signed provider messages, process each event once, and reconcile transfers, fees, refunds, and disputes with settlement statements. Keep necessary status and references with OSINQ and leave raw card and bank details with the provider.
+\end{enumerate}
+
+An accepted report and a settled transfer are separate outcomes. A task may progress from \term{open} through funding, assignment, delivery and acceptance to closure, while payments track capture, settlement, payout, refunds, and chargebacks under their own rules. A transfer may be pending even though the assessment is already public. Record provider events under unique references, queue outward instructions durably, and use idempotency keys and settlement checks. If a response is lost, determine whether the operation already took effect before initiating another.
+
+Assign responsibility for non-delivery, chargebacks, and provider risk before work starts. A failed match or timely cancellation can return eligible funds, and a completed milestone can trigger partial pay where the terms provide for it. If a chargeback arrives after a report is released, handle it through the agreed liabilities or reserve. Keep the scientific record and reviewer eligibility subject to their own rules, and give acceptance, monetary exceptions, and reconciliation to separate roles.
+
+\subsection{Crowdfunding a review or replication}
+A group of backers might want to know whether an independent analyst can reproduce a result using the stated code and approved data access. A campaign can turn that question into a task by naming the evidence version, defining the deliverables, estimating time and compute, and setting a target, deadline, and refund policy. In a blinded round the public description must preserve the neutral project identity, and the steward can check sponsors privately for conflicts. Public recognition requires consent and any required disclosures are handled under the applicable rules.
+
+The first funded program could use one currency and an all-or-nothing target. Pledges indicate demand, while assignment begins only after confirmed eligible funding covers the budget. The terms should explain the cap, what happens to excess money, and when authorizations are released or collections refunded. The same clarity matters if the campaign succeeds financially but a qualified reviewer cannot be found by the deadline. Once a task is commissioned, release the eligible results under the ordinary rules and keep delayed refunds or payment disputes visible in the aggregate accounts.
+
+A request about a named third-party study can be openly framed when the target is already public. If it enters the formal blinded route, its campaign and funding disclosures have to respect the recognition and release rules in \sectionlink{sec:blind}. Sponsors fund the specified work. Reviewer selection, access to data, authorship, and editorial decisions remain governed by the ordinary rules. Maintain an independent pool for work that attracts fewer backers, and examine repeated campaigning or reciprocal sponsorship as audit leads.
+
+\paragraph{Illustrative campaign.}
+Forty contributions of \EUR~10 would cover an illustrative \EUR~400 audit with \EUR~300 for reviewer work, \EUR~50 for compute, \EUR~20 for payment costs, and a \EUR~30 reserve. If only \EUR~370 settles by the deadline, leave the audit unassigned and return eligible collections under the terms. If the audit goes ahead without a chargeback, any unneeded reserve can be refunded as specified. In a live program, fees and residual amounts depend on the provider and published funding rules.
+
+\section{Accountability, reconciliation, and privacy}
+\label{sec:ledger}
+\subsection{Three views of the financial record}
+\begin{longtable}{@{}L{.24\textwidth}L{.37\textwidth}L{.33\textwidth}@{}}
+\toprule
+\textbf{View} & \textbf{Contents} & \textbf{Audience and checks}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{View} & \textbf{Contents} & \textbf{Audience and checks}\\
+\midrule
+\endhead
+Operational journal & Balanced postings, subject-specific account IDs, task and batch keys, units, lifecycle state, provider references, adjustments, and recorded approvals. & Restricted finance service. Balances, double entries, idempotency, and reconciliation.\\
+Restricted audit evidence & Provider settlement statements, approvals, conflict assignments, justified exception notes, and minimal linkages to identity evidence. & Independent, authorized auditors and appeal investigators. Match source records, review sampled payouts, and trace exceptions.\\
+Public reports and checkpoints & Numbered releases, reporting windows, aggregate credit and cash flows, carryforward balances, suppressed or deferred categories, reconciliation status, exceptions, and signed auditor attestations. & Everyone. Check arithmetic, continuity, public schema, correction history, and signatures.\\
+\bottomrule
+\end{longtable}
+
+A public report should allow a reader to follow what happened to the money or credits, while a private reconciliation establishes which task and approved entry each movement belongs to. Keep separate books for credits and currency, with integer minor units and an explicit program scope. Record both legs, date, and rate if conversion is introduced. Holds and releases reclassify balances, while fees, chargebacks, refunds, payouts, and adjustments must each be visible in the relevant ledger. Match provider events to stable references and compare the totals independently with statements and settlement records.
+
+For a settled cash book, let \(C_t\) denote the ending in-scope cash balance, including restricted cash held within the book. Its control identity is
+\[
+C_t = C_{t-1} + D_t + A_t - W_t - F_t - X_t,
+\]
+where \(D_t\) is settled funding, \(A_t\) is net external adjustment, \(W_t\) is disbursements, \(F_t\) is fees, and \(X_t\) is refunds and chargeback principal. Assign each movement to one category. Track pending settlements through a clearing account, with aging and a separately scoped reconciliation. Commitments, liabilities, and reserved budgets have their own fields. Moving cash into a reserve within the same book restricts its use while leaving \(C_t\) unchanged. Appendix~\ref{app:ledger} illustrates the arithmetic.
+
+\subsection{Public checkpoints and independent audit}
+Publish machine-readable reports and a human-readable rendering on a predictable schedule. Each release states the period, scope, accounting definitions, currency or unit, opening and closing totals, and the prior checkpoint it follows. Use established signing libraries, preserve independent mirrors where possible, and explain how readers can verify reports and follow key rotation. Published signatures and mirrored copies let readers check continuity and detect later changes. Independent auditors test a different part of the record by tracing source evidence, reconciling settlement, and publishing their scope and unresolved discrepancies. A conventional database and signed checkpoints are adequate for an initial program. Transparency-log standards offer a precedent if multiple operators later need stronger public consistency guarantees \cite{rfc9162}.
+
+Give a correction its own release, with a reference to the affected checkpoint and an explanation of the quantitative effect. Where the source case contains confidential information, publish a sanitized description and let independent auditors confirm the mapping from detailed entries to the released figures. Mirrors and auditor records give readers a way to compare divergent copies presented as the same checkpoint. Sponsors and operators have access only to payment evidence their roles require, and the operator should publish how it responds to material findings.
+
+\subsection{Privacy expectations and release tests}
+Publishing an exact amount or time can identify a reviewer even when the report uses an alias, especially if only one specialist worked in a field that month. Several releases can also reveal information through subtraction. Combine sparse groups, delay publication where needed, and test which details a reader can reconstruct from successive outputs. Suppressing one cell while publishing every other component and the total can leave the hidden amount exposed. Explain where the data were coarsened and give authorized independent auditors a way to check the totals behind those changes.
+
+Keep names, identity documents, reviewer applications, correspondence, and restricted clinical data outside permanent public logs. Apply purpose-specific access and retention rules, including authorized exceptions and data-subject processes where applicable. Identifiable pseudonymized records remain personal data under the GDPR where it applies \cite{gdpr}. Encrypt sensitive records in storage and transit, limit auditor access in time and scope, and rehearse incident and key recovery. Audit conclusions can describe the state of the books without exposing the individual records that support them.
+
+The public can recompute published figures, follow amendments, and identify the party that attested to them. Authorized auditors can also test completeness and investigate exceptions against source records. Whether an assessment's scientific claim is sound remains a question for the evidence and its own review process.
+
+\section{The commons and the pilot integration}
+\label{sec:commons}
+\subsection{Custody and attribution}
+A commons helps when it makes existing work easier to find and credit. An OSINQ profile can present the record of a person's contributions while their files remain with the appropriate custodian. An OSINQ Zenodo Community could curate eligible deposits, alongside records held in institutional or disciplinary archives. Curators can propose improvements to metadata through the repository's workflow. When a contribution already has a suitable persistent identifier, reuse it and credit its original creator and license \cite{zenodocommunity}.
+
+Contributor-controlled Git repositories can retain their development history, while shared tooling and schemas can live in the OSINQ repository. A software release and a dataset deserve separate records when they have independent versions, licenses, access rules, or reuse pathways. A small bundle can include the pieces that need to travel together, linking to separately archived files and controlled inputs. Clear third-party rights before redistribution and export only approved metadata for restricted records.
+
+\subsection{Registration and review integration}
+\begin{enumerate}
+\item \textbf{Authenticate the relevant role.} ORCID's supported flow can verify control of an iD \cite{orcid}. Use the minimum account data needed and establish expertise, eligibility, and relevant conflicts through separately scoped processes. Keep write-back and attribution subject to consent.
+\item \textbf{Identify and freeze the source.} Preserve the exact version, digest, commit or release, and affected claim. Public review can refer directly to evidence that has already been published. A formal blinded round uses a cleared projection under a neutral identifier, with source references and automation kept on the private side of the release boundary.
+\item \textbf{Record what was checked.} Tie the report to the evidence version and include scope, procedure, result, and limitations. The route determines which attribution is visible during review and who can trigger release. Appendix~\ref{app:publicpilot} describes the open route, and \sectionlink{sec:blind} specifies the proposed formal round.
+\item \textbf{Archive and verify.} GitHub's Zenodo integration can preserve eligible releases \cite{github,zenodogit}. Record the exact commit, version DOI, archive checksum, and immutable environment reference where available. Confirm that file integrity, creators, licenses, relationships, and public visibility match what was authorized.
+\item \textbf{Reconcile a delayed response.} Preserve a stable landing page during archival and verify the status of an uncertain deposit before repeating it. A known DOI points to the existing artifact, while corrected metadata and new artifact versions receive their appropriate links.
+\end{enumerate}
+
+A Zenodo deposit can reserve a DOI before publication, and the visibility of that reservation needs testing before it is used near a blinded round. Internal identifiers serve that round until the release conditions are satisfied. A concept DOI identifies a work across versions, but verification and reuse should point to the exact version examined \cite{zenododoi,zenodoversions}. Include a \term{CITATION.cff} for released software where appropriate, as well as a license, pinned dependencies, instructions, and a manifest that readers can inspect.
+
+\subsection{DOIs for verification and typed links}
+A finalized standalone review, test, reproduction, or replication should be citable in its own right. Reuse an existing archival DOI when the same output has already been deposited. Execution logs and intermediate prompts can support the report while the report itself carries the citation. Claims can use stable keys within a citable version. An independently maintained collection of structured claims could receive its own archival identifier.
+
+A relationship such as DataCite's \term{Reviews} can bind the assessment to the precise reviewed artifact, while \term{IsDerivedFrom} and \term{Cites} retain their own meanings. Confirm what the repository accepts and preserves in its metadata. When the repository cannot express a scope or claim locator, carry that information in the OSINQ evidence record and link it to the relevant archive \cite{datacite}. RO-Crate offers a format for workflow provenance, and COAR Notify provides a way to explore notifications across institutions \cite{rocrate,coar}.
+
+Before archiving public reports with pseudonymous credit in production, inspect the deposit owner's display, creator and ORCID fields, activity history, and metadata exports. A provider can accidentally expose an identity through a field absent from the review page. Where needed, deposit through an authorized account that can preserve the reviewer's chosen credit and private accountability record. Pending archival remains visible until an eligible route yields a confirmed record.
+
+\section{Reputation, verified reuse, and anti-gaming}
+\label{sec:reputation}
+\subsection{Citations, dependencies, and contribution portfolios}
+A citation might explain where an idea came from or identify the work being challenged. A verified dependency carries more specific information. A team that runs someone else's pipeline can identify the exact archived release, name the workflow step that calls it, and attach evidence of the run. A team that relies on a published effect estimate can point to the parameter or design decision that uses it. Evidence of this kind can surface foundational software, datasets, and results even when their influence is hard to infer from citation counts. Rigor, difficulty, independence, and usefulness still matter, particularly because fields differ in size, accessibility, and resources.
+
+Store the state of a reuse link as declared, artifact-supported, independently verified, disputed, or withdrawn, with a locator and relationship that explain what was actually used. Self-reuse is valuable provenance and should remain visible. In evaluating independent reuse, treat closely related outputs as one project family where appropriate so a series of small publications cannot multiply its credit. An independent replication can qualify or contradict the initial result while continuing to acknowledge the source that motivated it.
+
+A researcher can contribute a method, a dataset, a correction, another person's reproduction, or maintain software that later teams depend on. A profile should show those roles with evidence drawn from the actual contribution. Use a standard contributor vocabulary where it fits \cite{creditroles}. For a grant or appointment, a small portfolio lets a committee look closely at what the candidate did and how other people used it. Reviewers who publish under a protected alias could choose to disclose a limited service attestation without making their other reports identifiable.
+
+\subsection{Independence and credit assignment}
+Independence depends on the claim and the work being checked. Two laboratories that run the same code on the same observations can supply independent computational verifications, even though both are working from the same empirical evidence. Disclose shared teams, data, code, funding, supervision, and reciprocal relationships at the relevant scope. A machine check can substantiate that the artifact was invoked, while a specialist may need to judge whether that dependency mattered to the result. Record the strength of the evidence and any uncertainty so evaluators can use it in context rather than combine it into a universal ranking.
+
+A rigorous negative result, a discovered flaw, a useful correction, and well-maintained software all deserve visible attribution. A good-faith correction enriches the record by explaining which statement changed and why. Fabrication or repeated negligent misrepresentation requires an independent decision, proportionate action, and a route to appeal.
+
+\begin{longtable}{@{}L{.27\textwidth}L{.66\textwidth}@{}}
+\toprule
+\textbf{Gaming attempt} & \textbf{Controls and adjudication}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Gaming attempt} & \textbf{Controls and adjudication}\\
+\midrule
+\endhead
+Submission flooding and near-duplicates & Apply adaptive intake limits, minimum fields, and duplicate grouping independent of scientific opinion. Use cheap screening and a separate quota for expensive compute. Accept linked revisions instead of multiplying incentives for uploads. Offer appeal and extensions for legitimate submissions.\\
+Fake identities and reciprocal review & Verify eligible identities through multiple pathways that accommodate independent researchers. Enforce private conflict rules and randomized matching. Audit repeated pairs and connected funding patterns. Treat patterns as leads and confirm with evidence.\\
+Low-effort or AI-generated review mills & Reward scoped, evidence-linked completion. Use calibration and random quality audits, measure downstream usefulness, and challenge superficial reports irrespective of drafting tools.\\
+Citation and reuse rings & Distinguish references from substantiated use. Deduplicate project families, examine claimed independence, and audit artifacts. Preserve genuine collaborations without converting mutual references into independent endorsements.\\
+Paid favoritism and purchased attention & Fix pay and reviewer selection before results, separate finance from evidence assessment, and omit purchase amounts from discovery and scientific status. Reserve independent capacity.\\
+Self-funding and credit farming & Prevent self-review and uncontrolled credit transfers. Set issuance limits and award uniqueness, audit associated accounts, and revoke improper awards after adjudication. Avoid author financial stakes as a publication condition.\\
+Bounties for harassment & Fund well-scoped checks and good-faith verification in both directions. Require evidence before public allegations. For optional error bounties, pay for confirmed, consequential findings after independent adjudication.\\
+False priority or invented provenance & Require versioned receipts, corroborate dates where possible, and preserve parallel work. Registration alone carries no exclusivity or reward.\\
+Prestige capture by certifiers & Let multiple providers publish scoped, attributable reports. Preserve formal assessments and allow appeals. Keep vendor identity and generic endorsements from controlling publication.\\
+\bottomrule
+\end{longtable}
+
+Patterns such as reciprocal awards or repeated suspect reports can start an investigation. Notice, evidence, an opportunity to respond, and appeal should precede proportionate sanctions. Remedies can include limiting abusive submission throughput, withdrawing forged evidence, or invalidating improperly earned credits. Keep participation accessible without an author stake. A future forecasting experiment could test how well people anticipate predefined verification outcomes, starting without tradable rewards or betting and only after a separate governance decision.
+
+\section{Worked example: a longitudinal microbiome study}
+\label{sec:example}
+Consider a hypothetical team that asks whether baseline gut microbiome measurements can predict a prespecified response to a dietary intervention. It plans to estimate discrimination by the area under the receiver operating characteristic curve (AUROC) and define external validation separately. The case follows the proposed formal workflow and uses hypothetical numbers throughout. A reported AUROC of \(0.87\) gives the reviewers a concrete question to pursue about how the data were split.
+
+\begin{longtable}{@{}L{.19\textwidth}L{.45\textwidth}L{.29\textwidth}@{}}
+\toprule
+\textbf{Stage} & \textbf{Action} & \textbf{Recorded outcome}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Stage} & \textbf{Action} & \textbf{Recorded outcome}\\
+\midrule
+\endhead
+Register & Privately register the authors, protocol, primary outcome, validation plan, code, environment, and participant data access conditions. Another group may register a similar hypothesis. & Neutral version ID for the first public OSINQ record. Reported AUROC 0.87. Claim awaits review.\\
+Check & A deterministic check suggested by an AI assistant finds that visits from some participants appear in train and evaluation partitions. Sensitive identifiers remain in the approved environment. & Versioned finding with code location, count of overlapping participants, and supporting test output.\\
+Fund and assign & A pooled or crowdfunded task pays for a statistician to verify the issue. An independently assigned domain reviewer also evaluates interpretation. Authors are blinded. & A fixed rubric and compensation. A documented conflict check. Reports are frozen before attribution.\\
+Review and attribute & Reviewers confirm that leakage compromises the performance estimate and limit the interpretation to prediction. OSINQ releases the authors' credits and deposits the standalone reports with version-specific links. & The first version stays citable and carries a claim-specific limitation. The reviewers are paid for completing the work.\\
+Revise and reproduce & The team groups splits by participant and publishes version 1.1. Another analyst reruns the same data and procedures within the declared tolerance. & AUROC 0.74 in the original cohort. A reproduction report is linked to the corrected code DOI and version.\\
+Replicate & A separate team uses a prespecified external cohort from a different intervention. It estimates AUROC 0.58. Interpretation accounts for variation in cohort, outcome, and intervention. & The linked replication qualifies generalizability. It does not erase the earlier same-cohort result.\\
+Reuse & A third group uses the participant-splitting code in its own project and attaches a dependency locator and run metadata. & A verified code-reuse edge credits the software authors. The edge does not endorse the original biological interpretation.\\
+\bottomrule
+\end{longtable}
+
+By the end of the example, the original estimate, its correction, the external replication, and the reusable code each have a record. If later changes affect a dependency, the project that used it can be notified of the exact version and reason to reassess. A finance auditor could independently follow the approved reviewer payment without disclosing the person behind the public review alias.
+
+\section{Governance, federation, and sustainability}
+\label{sec:governance}
+\subsection{Governance and oversight}
+A nonprofit host or fiscal sponsor could provide continuity for an initial cohort, while a charter gives researchers, reviewers, archives, public-interest participants, and operators a say in how the system is run. Reserve a place for early-career and independent researchers. Publish terms, conflicts, and decisions, and maintain an independent appeals pool. Funders can choose which program areas to support, while the agreed rules govern individual assignments and findings.
+
+Set distinct responsibilities for registry operations, identity screening, reviewer selection and completion decisions, finance, verification audits, appeals, and discovery. Even a small host can separate sensitive decisions and bring in independent reviewers where several services share infrastructure. Budgets and policies can be public while identities and confidential allegations remain protected in a case. Independent governance should approve compensation for operators and directors, with a documented handover for any function that might be interrupted by a change in personnel.
+
+\subsection{Federation and the right to exit}
+Federation begins when someone can take a research record to a different operator and still tell which version was assessed. Open software, stable namespaces, versioned exports, and interoperable release and correction events make that possible. A receiving node should be able to verify the source, scope, target, attribution state, and data permissions, and retain disagreements among assessments. A public preprint can keep its own attribution even when a corresponding formal OSINQ review is still blinded. The private mapping stays on the authorized side of that boundary.
+
+Independent operators can mirror public archives and discovery services can use the same exports subject to rights and access terms. Amendments need an identifiable origin, sequence, and safe replay behavior. Nodes can interoperate without sharing private identity or payment databases. Credit balances and settlement stay local during the pilot. Portability of those balances would require clearing arrangements and agreed dispute, fraud, and liability procedures. A public attestation can identify its issuer while keeping the underlying participants private.
+
+A conventional database, signed releases, and independent mirrors provide a starting point for provenance and audit. Consider additional timestamp anchoring only if a concrete requirement emerges across operators. Keep sensitive data and payments outside public permanent records, and review any future transferable incentive or forecasting market through its own governance process.
+
+\subsection{Funding and review allocation}
+Free public access still needs a budget. A mix of grants, library or university membership, paid scoped checks, and philanthropic support can cover different kinds of work. Publish separate accounts of operations, compute, review compensation, reserves, and deeper replication. Allocate some reviews by scientific importance, consequences of error, gaps in the evidence, or expected effort. A protected share for random or underserved work gives projects a route independent of their audience or ability to raise funds. Existing projects provide precedents for open infrastructure and paid review across different editorial and funding models \cite{diamond,researchhub,ants,cotton}.
+
+\section{Precedents and integration points}
+Repositories already give papers and artifacts somewhere to live. Open review projects give assessments an audience, and standards bodies provide ways of linking and attributing those records. OSINQ can build on these functions by adding narrowly scoped checks and portable evidence records through optional integrations. Any institutional collaboration would require its own agreement.
+
+\begin{longtable}{@{}L{.29\textwidth}L{.64\textwidth}@{}}
+\toprule
+\textbf{Initiative or standard} & \textbf{Potential OSINQ connection}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Initiative or standard} & \textbf{Potential OSINQ connection}\\
+\midrule
+\endhead
+arXiv, bioRxiv, Zenodo, OSF & Anchor to existing preprints, artifacts, and study registration. Add a scoped verification report and version-aware evidence links.\\
+eLife, Peer Community In, PREreview & Link eligible public preprint assessments and preserve their existing provenance. Add structured task compensation and repeatable checks where appropriate \cite{elife,pci,prereview}.\\
+PubPeer and registered reports & Connect public post-publication scrutiny and review before outcomes to an evidence record. Route substantive disputes to independent verification \cite{pubpeer,scheel}.\\
+Octopus and Open Science Network & Explore interoperable links with modular outputs and federated scholarly communication. Add version-bound assessments and labor allocation \cite{octopus,osn}.\\
+ResearchHub and Ants-Review & Compare peer-review payments and review bounties with outcome-independent conditional release and non-transferable service credits \cite{researchhub,ants}.\\
+DataCite, RO-Crate, ORCID, COAR Notify & Test persistent identifiers, provenance packaging, attribution, and repository notifications. Keep claim-level semantics in OSINQ exports \cite{datacite,orcid,rocrate,coar}.\\
+DORA and CoARA & Pilot institutional assessment of real contributions and verification artifacts across venues and fields \cite{dora,coara}.\\
+\bottomrule
+\end{longtable}
+
+\section{Rollout and evidence for expansion}
+\label{sec:roadmap}
+\subsection{Six phases}
+\begin{enumerate}
+\item \textbf{Verify existing public research.} Start with claim checks, citation verification, and evidence from published papers and preprints that can be shared. A reader should be able to follow a finding to its exact source, and independent reviewers should be able to publish distinct assessments even when they inspect the same evidence. Appendix~\ref{app:publicpilot} describes the first technical test.
+\item \textbf{Reproduce computational results.} Expand to approved computational biology workflows with accessible or synthetic data, then test more demanding cases. The milestone is an independent rerun that can show what reproduced, what differed, and what inputs or conditions account for the difference.
+\item \textbf{Pay peers for scoped verification.} Add mandatory initial blinding where applicable, private conflict checks, independent assignments, and credible completion criteria. Exercise crowdfunding and payment reconciliation in a sandbox before taking money. Progress requires useful reports, equitable access, successful release of negative findings, and reconciled accounts under adverse conditions.
+\item \textbf{Build the claim-level evidence graph.} Connect claims, exact evidence versions, downstream uses, and corrections beyond the initial catalog. Another service should be able to show what changed and which dependencies may be affected.
+\item \textbf{Secure institutional recognition.} Work with willing funders and committees to evaluate compact portfolios. A formal trial should show whether inspectable roles and contributions help justify evaluation decisions.
+\item \textbf{Open the full federated registry.} Let interoperable services register original work, carry assessments and disclosures, and support independent discovery. Demonstrate that research objects and their histories can move between independently operated nodes with attribution, versions, and rights intact.
+\end{enumerate}
+
+\begin{longtable}{@{}L{.39\textwidth}L{.16\textwidth}L{.18\textwidth}L{.19\textwidth}@{}}
+\toprule
+\textbf{Workstream} & \textbf{Technical effort} & \textbf{Institutional effort} & \textbf{Priority}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Workstream} & \textbf{Technical effort} & \textbf{Institutional effort} & \textbf{Priority}\\
+\midrule
+\endhead
+AI-assisted checks and citation verification & Moderate & Low & Very high\\
+Research-object schema and ingestion & Moderate & Moderate & Very high\\
+Computational reproduction & High & Low to moderate & Very high\\
+Public reports and DOI deposits & Low to moderate & Moderate & Very high\\
+Author blinding and restricted identity operations & High & High & Very high for review pilot\\
+Claim extraction and evidence graph & High & Low to moderate & High\\
+Scoped paid review and calibration & High & High & High\\
+Credit and cash journals, reporting, and crowdfunding & High & High & High after dry runs\\
+Federation across platforms & High & High & High\\
+Research contribution portfolios & Moderate & Very high & High\\
+Grant assessment reform & Moderate & Very high & Medium\\
+Experimental replication network & High & Very high & Medium\\
+Additional timestamp anchoring & Moderate & Moderate & Optional\\
+Scientific forecasting experiments & Moderate & High & Experimental\\
+\bottomrule
+\end{longtable}
+
+\subsection{Pilot evaluation design}
+For the broad evaluation, recruit consenting teams and select materials that include reproducible, partially accessible, negative, and flawed studies. Seed known issues in synthetic fixtures, include resolved cases and clean controls, and compare conventional and AI-assisted specialist review with similar time budgets. Random allocation or matching can make the groups more comparable. Avoid carryover from reviewers seeing both packets. A separate, consented evaluation with simulated or already public material can estimate the effects of visible prestige cues, while live formal review follows the blinded protocol. Predefine primary outcomes, stratification, adjudication, exclusions, and expected precision. The illustrative cohort is sized for feasibility, leaving small effects for a larger study.
+
+\begin{longtable}{@{}L{.28\textwidth}L{.65\textwidth}@{}}
+\toprule
+\textbf{Outcome} & \textbf{Measurement plan}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Outcome} & \textbf{Measurement plan}\\
+\midrule
+\endhead
+Meaningful errors & Blinded adjudicators classify reported material issues against evidence or established reference cases. Report confirmed findings and false flags per assessed object and per reviewer hour. Use seeded cases to estimate missed issues.\\
+Reproducibility and robustness & Track proportion that rerun within prespecified tolerances and the status of alternate analyses. Report inaccessible inputs separately. Later follow independent replications where they exist.\\
+Time and cost & Measure time to assignment and finalized assessment, reviewer labor, compute, administration, reconciliation overhead, and marginal cost per confirmed finding.\\
+Blinding and equity & Record recognition and suspected leaks privately, measure observable compromise, and compare access, review completion, and discovery across consented groups. Publish only safe aggregate statistics.\\
+Corrections and reuse & Track time to response, proportion of findings resolved, dependent records notified, and substantiated downstream reuse. Document evidence links and unresolved disagreements.\\
+Financial and operational reliability & Exercise duplicate and late signals, concurrent credit holds, refunds, chargebacks, privacy releases, repository failures, and interrupted releases. Reconcile all in-scope settled pilot funds and credits.\\
+\bottomrule
+\end{longtable}
+
+Before opening a service to wider use, identify who operates it, what acceptance tests it has passed, and how recovery works. Verify DOI resolution, approved credit, and target versions in the repository itself. Before running a funded program, settle provider responsibilities and simulate reconciliation and payment exceptions. Before opening the blinded workflow, test metadata leakage and the ability to release agreed evidence after a critical or incomplete round. Report what failed or remains deferred, and limit rollout when a service cannot protect identities or reconcile the books.
+
+\section{Conclusion}
+OSINQ's proposal begins with a simple distinction between communicating research and performing the work needed to check it. Publication stays open. Assessments carry their evidence, scope, and attribution, so readers can find what changed after a correction or an independent test. Mandatory blinding and independent matching protect the first formal review from avoidable identity cues, and the terms of a paid task protect the reviewer regardless of their conclusion. Existing repositories and identifiers make it possible to test these ideas without rebuilding scholarly infrastructure. Expansion should depend on what the work produces, who can participate, and whether the network can uphold its promises about evidence, privacy, and accountability.
+
+\clearpage
+\appendix
+\section{Illustrative record and state model}
+\label{app:schema}
+This example uses mock identifiers to show how a version, a targeted finding, and a correction relate. The implementation needs references that resolve to the right versions and a separate, validated public projection. Identity and payment records stay in restricted stores.
+
+\begin{minipage}{\linewidth}
+\begin{lstlisting}
+claim_id: claim-104
+research_version: version-104-1
+public_state: assessed
+statement: >-
+  The specified baseline features predict the defined
+  response in the original cohort.
+scope: original-cohort
+review:
+  target_version: version-104-1
+  report_id: report-481
+  check_type: validation-design
+  finding: participant-overlap-confirmed
+  evidence_locator: analysis/split.py
+  blinding_status: masked-no-recognition-reported
+  reviewer_credit: verified-pseudonym
+  attribution_release: initial-round-finalized
+relations:
+  - type: limits
+    source: report-481
+    target: claim-104
+  - type: superseded_by
+    source: version-104-1
+    target: version-104-2
+\end{lstlisting}
+\end{minipage}
+
+A scientific record has objects for the version, claim, artifact, assessment, and evidence link. Review operations track tasks and assignments, while financial and integration operations keep journal transactions and postings, provider events, an outbox, and public checkpoints.
+
+Store identity claims, conflict decisions, and clearance decisions under their own permissions. The private decision authorizes only the public fields meant to appear. Enforce consistency between a report and its target, unique business events, immutable submitted evidence, and explicit supersession. Version changes in required fields need migrations and tests so existing records remain interpretable.
+
+\begin{tabularx}{\textwidth}{@{}L{.21\textwidth}YY@{}}
+\toprule
+\textbf{Domain} & \textbf{Normal progression} & \textbf{Exceptional outcomes}\\
+\midrule
+Research object & Registered, under assessment, assessed, then optionally revised. & Disputed, superseded, or withdrawn with a visible status.\\
+Review round & Planned, assigned, active, final reports captured, release approved, released. & Recusal, reassignment, privacy hold, withdrawal, unresolved or incomplete round.\\
+Task and payment & Funded, assigned, delivered, accepted. Payout instructed and reconciled through its own state. & Insufficient funding, cancellation, dispute, refund, or chargeback.\\
+Repository deposit & Drafted, cleared, submitted, published, DOI confirmed and linked. & Restricted, provider pending, retry after reconciliation, migration, or metadata correction.\\
+\bottomrule
+\end{tabularx}
+
+When changing state, an authenticated actor supplies the expected version or state, an operation key, and any required reason or authorization. The audit record connects that request to the committed outcome. If the same key and payload arrive again, return the previous result. A reused key with a changed payload is rejected, and external publication or payment commands are processed after the governing database transaction commits.
+
+Acceptance of a credit-funded milestone belongs in one transaction. One possible sequence is shown below.
+
+\begin{minipage}{\linewidth}
+\begin{lstlisting}
+accept_credit_milestone(task, expected_version, operation_id):
+  return prior result if the same operation already committed
+  lock the task and affected credit accounts
+  check task version, delivery, rubric approval, and held units
+  post retirement of the task's held units
+  post the reviewer's separately authorized service reward
+  mark the milestone accepted and store the operation result
+  insert an outbox event with a unique release key
+\end{lstlisting}
+\end{minipage}
+Workers carry out the recorded external action subject to the applicable release rules. Confirm that a deposit or payment took effect before exposing it as complete.
+
+\subsection{Release checklist}
+\begin{enumerate}
+\item Verify the exact original and neutral versions, conflict decisions, finished reports, withdrawals, and attributable contributions. Check the agreed release terms, evidence rights, and unresolved audit flags.
+\item Inspect the public projection for leaked identifiers, file properties, links, sponsor disclosures, and approved reviewer credit. Confirm that evidence links resolve to the correct version.
+\item Stage and verify archival deposits under compatible visibility rules. Keep incomplete external operations in a recoverable state and ensure that private drafts stay inaccessible through public IDs.
+\item Append the release event, refresh the public projection, and reconcile delayed external responses. Verify that repeating an operation leaves the same record.
+\item Notify authors and relevant review or indexing nodes while preserving access terms and correction links. Record authorization and retain the evidence needed for appeals.
+\end{enumerate}
+
+\section{Illustrative ledger checkpoints}
+\label{app:ledger}
+A credit program opens the period with 100 outstanding units, including those held for work. It issues 18, burns 10 for completed tasks, and revokes 2 following a verified abuse decision. The closing balance of \(100 + 18 - 10 - 2 = 106\) includes all available and held units. Internal movements between those balances leave the system total unchanged.
+
+A separate cash program opens with \EUR~1{,}000 and receives \EUR~400. It disburses \EUR~350 for accepted reviews and approved compute, pays \EUR~20 in fees, and returns \EUR~30 in refunds. The closing figure is again \EUR~1{,}000. The illustration assumes no outstanding liability, clearing balance, chargeback, or other adjustment. Any internal reserve is a restriction on how that cash can be used, while the cash remains inside the reporting scope.
+
+\begin{minipage}{\linewidth}
+\begin{lstlisting}
+checkpoint: 8
+window: illustrative-period
+currency: EUR
+minor_unit_exponent: 2
+previous_checkpoint: 7
+opening: 100000
+funding_settled: 40000
+disbursements: 35000
+fees: 2000
+refunds_and_chargebacks: 3000
+other_net_settlement_adjustments: 0
+closing: 100000
+audit_status: reconciled-for-example
+\end{lstlisting}
+\end{minipage}
+
+A reader can check this arithmetic and compare the checkpoint with its predecessor. In private, an auditor can trace the contributing postings to approved tasks, settlement statements, and documented adjustments. Rehearse duplicate imports, out-of-order settlement events, cross-period refunds, and corrections, keeping the identifying evidence behind those tests in the restricted record.
+
+\section{Questions to resolve before the pilot}
+\begin{itemize}[nosep]
+\item Set cohort size, access subsidies, conflict windows, reviewer terms, and closure criteria.
+\item Confirm a release process that can publish the agreed evidence even after an unfavorable finding. Test recognition reporting and pseudonymous archival.
+\item Agree on custody, fiscal responsibility, provider configuration, reserves, and independent audit access.
+\item Rehearse appeals, incomplete reviews, refunds, and uncertain external actions.
+\item Agree with pilot partners on portfolios and the evidence required for substantive reuse.
+\item Publish the evaluation plan and specify when measured costs or observed risks require redesign.
+\end{itemize}
+
+\clearpage
+\section{Phase 1 public-bundles pilot}
+\label{app:publicpilot}
+
+The technical pilot starts with an already published result whose source and authors are visible, and focuses on whether a researcher can independently verify it and leave a citable record. The proposed blinded workflow addresses original submissions and formal review, so it requires arrangements that this first pilot does not exercise.
+
+\begin{tabularx}{\textwidth}{@{}L{.23\textwidth}YY@{}}
+\toprule
+\textbf{Decision} & \textbf{Public pilot} & \textbf{Proposed blinded workflow}\\
+\midrule
+Evidence at intake & Contributor deposits the frozen evidence publicly. OSINQ verifies and lists the version. & OSINQ freezes the evidence privately and clears a publishable package before inviting reviewers.\\
+Authorship & The paper and the deposited evidence carry visible attribution throughout. & Author cues are masked within OSINQ during the initial formal round. Recognition is reported privately.\\
+Reviewers & Reviewers self-select, attest to independence, and may assess the same version in parallel. & Qualified reviewers are assigned after private conflict screening. Questions and replies are mediated.\\
+Release & The reviewer publishes a separate assessment. OSINQ queues an archive deposit for that report. & The operator releases the agreed evidence, attribution, and completed reports at closure, even when findings are unfavorable.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Palmer Penguins and the evidence bundle}
+
+The starter checks the trend reversal shown in Figure 5 of Horst, Hill, and Gorman's Palmer Penguins paper, DOI \href{https://doi.org/10.32614/RJ-2022-020}{10.32614/RJ-2022-020} \cite{penguins}. In the pinned dataset, the ordinary least squares slope of bill depth on bill length is negative when the observations are pooled and positive within each species. The bundle records the exact CSV source and checksum, the four named outcomes, the method, the executable check, and the results computed by the preparer before submission. The source package release carries a distinct DOI, \href{https://doi.org/10.5281/zenodo.3960218}{10.5281/zenodo.3960218} \cite{penguinsdata}.
+
+\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python]
+assert (
+    slope_pooled < 0
+    and slope_adelie > 0
+    and slope_chinstrap > 0
+    and slope_gentoo > 0
+)
+\end{lstlisting}
+\end{minipage}
+
+The recorded slopes in that order are \(-0.08502128\), \(0.17883435\), \(0.22221172\), and \(0.20484434\), with 342, 151, 68, and 123 complete pairs. The runner tests the signs at full precision. A full rerun assessment compares the recorded slopes to eight decimal places, checks the counts, and records the assertion outcome. Reproducing a failed assertion can still give a matching assessment, since the verdict records agreement with the evidence while the assertion describes what the measured outputs imply. Other claims from the same paper can have their own bundles under the same paper DOI.
+
+\subsection{Catalog, review, and archival}
+
+The contributor publishes the exact ZIP in Zenodo under their own account, with links to the source records. The catalog import checks its public availability, filename, byte count, and SHA-256 digest and binds the listing to that record version. A Git commit can identify the source and GitHub Actions can assemble the ZIP or run inexpensive checks. Supplied results allow long or expensive workflows to be considered without a full run in Actions. The catalog initially marks the bundle as pending, then opens review after its deposit is verified.
+
+Readers can download the bundle without signing in. An ORCID sign-in verifies a reviewer's account privately and supplies a derived key for draft ownership. One person can publish one assessment per evidence version, and other reviewers remain free to start or publish theirs at any time. Reviewers choose a scope, report matches, differences, or blockers, record limitations and prior-review exposure, and preview the public snapshot and license. Credit can be an individual report alias or a name chosen by the reviewer. Publication proceeds without case-by-case maintainer approval, and neither browsing nor review requires a GitHub account.
+
+The public snapshot and archive job are recorded together. A background process deposits the assessment under an authorized OSINQ account, preserves the approved credit, and adds a link to the exact evidence. The researcher's evidence deposit remains under their custody. The report's OSINQ URL works while archive confirmation is pending. Zenodo Sandbox uses test records, and a confirmed production deposit supplies a version DOI. A retry reconciles any existing deposition before attempting a repeat write.
+
+\subsection{What has been verified}
+
+The calculation has been rerun with the pinned CSV. Local and simulated-service tests exercised separate assessments on one bundle and recovery after an interrupted archive response. A live acceptance test still needs the actual evidence deposit, real sign-in and archiving, and independent reviewers who can each download, check, publish, and resolve their own report. The resulting evidence trail tests the public workflow. Blinding, screening, and compensated assignments require the separate evaluation described in \sectionlink{sec:roadmap}.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small
+\raggedright
+\bibitem{osinq} OSINQ Network. \emph{Open Scientific Inquiry Network}. Project site, proposal and roadmap, December 2026. \href{https://osinq.org/}{osinq.org}.
+\bibitem{lariviere} Larivi\`ere, V., Haustein, S., and Mongeon, P. The oligopoly of academic publishers in the digital era. \emph{PLOS ONE}, 10(6), e0127502, 2015. \href{https://doi.org/10.1371/journal.pone.0127502}{DOI}.
+\bibitem{aczel} Aczel, B., Szaszi, B., and Holcombe, A. O. A billion-dollar donation: estimating the cost of researchers' time spent on peer review. \emph{Research Integrity and Peer Review}, 6, 14, 2021. \href{https://doi.org/10.1186/s41073-021-00118-2}{DOI}.
+\bibitem{tomkins} Tomkins, A., Zhang, M., and Heavlin, W. D. Reviewer bias in single- versus double-blind peer review. \emph{Proceedings of the National Academy of Sciences}, 114(48), 12708--12713, 2017. \href{https://doi.org/10.1073/pnas.1707323114}{DOI}.
+\bibitem{liang} Liang, W., et al. Monitoring AI-modified content at scale: a case study on the impact of ChatGPT on AI conference peer reviews. \emph{Proceedings of the 41st International Conference on Machine Learning}, PMLR 235, 2024. \href{https://proceedings.mlr.press/v235/liang24b.html}{Proceedings}.
+\bibitem{scheel} Scheel, A. M., Schijen, M. R. M. J., and Lakens, D. An excess of positive results: comparing the standard psychology literature with Registered Reports. \emph{Advances in Methods and Practices in Psychological Science}, 4(2), 2021. \href{https://doi.org/10.1177/25152459211007467}{DOI}.
+\bibitem{cope} Committee on Publication Ethics and STM. \emph{Paper Mills: Research Report With Recommendations}, 2022. \href{https://doi.org/10.24318/jtbG8IHL}{DOI}.
+\bibitem{dora} Declaration on Research Assessment. \emph{San Francisco Declaration on Research Assessment}. \href{https://sfdora.org/read/}{Declaration}.
+\bibitem{coara} Coalition for Advancing Research Assessment. \emph{Agreement on Reforming Research Assessment}, 2022. \href{https://www.coara.org/agreement/the-agreement-full-text/}{Agreement}.
+\bibitem{force11} Data Citation Synthesis Group. \emph{Joint Declaration of Data Citation Principles}. FORCE11, 2014. \href{https://doi.org/10.25490/a97f-egyk}{DOI}.
+\bibitem{softwarecitation} Smith, A. M., Katz, D. S., Niemeyer, K. E., and FORCE11 Software Citation Working Group. Software citation principles. \emph{PeerJ Computer Science}, 2, e86, 2016. \href{https://doi.org/10.7717/peerj-cs.86}{DOI}.
+\bibitem{nas} National Academies of Sciences, Engineering, and Medicine. \emph{Reproducibility and Replicability in Science}. National Academies Press, 2019. \href{https://doi.org/10.17226/25303}{DOI}.
+\bibitem{stripe} Stripe. \emph{Create Separate Charges and Transfers}. Product documentation cited as an example of a payment flow. \href{https://docs.stripe.com/connect/separate-charges-and-transfers}{Documentation}.
+\bibitem{rfc9162} Laurie, B., Messeri, E., and Stradling, R. \emph{Certificate Transparency Version 2.0}. RFC 9162, 2021. \href{https://www.rfc-editor.org/rfc/rfc9162}{RFC}.
+\bibitem{gdpr} European Parliament and Council. Regulation (EU) 2016/679, particularly recital 26 and Articles 4, 5, and 25. \href{https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng}{Official text}.
+\bibitem{zenodocommunity} Zenodo. \emph{Submit to Community}. \href{https://help.zenodo.org/docs/share/submit-to-community/}{Documentation}.
+\bibitem{orcid} ORCID. \emph{Collect Authenticated ORCID iDs and Permissions}. \href{https://info.orcid.org/hands-on-with-the-orcid-api/2-collect-authenticated-orcid-ids-and-permissions/}{Documentation}.
+\bibitem{github} GitHub. \emph{Referencing and Citing Content}. \href{https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content}{Documentation}.
+\bibitem{zenodogit} Zenodo. \emph{Enable a Repository}. \href{https://help.zenodo.org/docs/vcs/enable-repository/}{Documentation}.
+\bibitem{zenododoi} Zenodo. \emph{Digital Object Identifier (DOI)}. \href{https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/}{Documentation}.
+\bibitem{zenodoversions} Zenodo. \emph{Manage Versions}. \href{https://help.zenodo.org/docs/deposit/manage-versions/}{Documentation}.
+\bibitem{datacite} DataCite. \emph{Metadata Schema 4.7: Relation Types}. \href{https://datacite-metadata-schema.readthedocs.io/en/4.7/appendices/appendix-1/relationType/}{Specification}.
+\bibitem{rocrate} Research Object Crate. \emph{RO-Crate Specification}. \href{https://www.researchobject.org/ro-crate/specification}{Specification}.
+\bibitem{coar} Confederation of Open Access Repositories. \emph{COAR Notify}. \href{https://coar-notify.net/}{Protocol and implementation resources}.
+\bibitem{creditroles} National Information Standards Organization. \emph{Contributor Role Taxonomy (CRediT)}. \href{https://credit.niso.org/}{Standard resource hub}.
+\bibitem{diamond} Science Europe, cOAlition S, OPERAS, and ANR. \emph{Action Plan for Diamond Open Access}, 2022. \href{https://www.scienceeurope.org/our-resources/action-plan-for-diamond-open-access/}{Action plan}.
+\bibitem{researchhub} ResearchHub Foundation. \emph{Earn for Peer Review}. \href{https://www.researchhub.foundation/peer-review}{Program information}.
+\bibitem{ants} Ants-Review. \emph{Ants-Review: A Protocol for Incentivized Open Peer-Reviews on Ethereum}. arXiv:2101.09378, 2021. \href{https://arxiv.org/abs/2101.09378}{Preprint}.
+\bibitem{cotton} Cotton, C. S., Alam, A., Tosta, S., Buchman, T. G., and Maslove, D. M. Effect of monetary incentives on peer review acceptance and completion: a quasi-randomized interventional trial. \emph{Critical Care Medicine}, 53(6), e1181--e1189, 2025. \href{https://doi.org/10.1097/CCM.0000000000006637}{DOI}.
+\bibitem{elife} eLife. \emph{Peer Review and Publishing at eLife}. \href{https://elifesciences.org/about/peer-review}{Publishing model}.
+\bibitem{pci} Peer Community In. \emph{Evaluation and Recommendation of Preprints}. \href{https://peercommunityin.org/}{Initiative}.
+\bibitem{prereview} PREreview. \emph{Open Preprint Review}. \href{https://prereview.org/}{Initiative}.
+\bibitem{pubpeer} PubPeer. \emph{The Online Journal Club}. \href{https://pubpeer.com/}{Platform}.
+\bibitem{octopus} Octopus. \emph{A Global, Free and Open Platform for Research}. \href{https://www.octopus.ac/}{Platform}.
+\bibitem{osn} Open Science Network. \emph{Open Source Meets Open Science: Announcing the Open Science Network Initiative}. \href{https://openscience.network/blog/openscience_network/}{Project announcement}.
+\bibitem{penguins} Horst, A. M., Hill, A. P., and Gorman, K. B. Palmer Archipelago Penguins Data in the palmerpenguins R Package --- An Alternative to Anderson's Irises. \emph{The R Journal}, 14(1), 244--254, 2022. \href{https://doi.org/10.32614/RJ-2022-020}{DOI}.
+\bibitem{penguinsdata} Horst, A. M., Hill, A. P., and Gorman, K. B. \emph{allisonhorst/palmerpenguins: v0.1.0}. Zenodo, 2020. \href{https://doi.org/10.5281/zenodo.3960218}{Version DOI}.
+\end{thebibliography}
+
+\end{document}

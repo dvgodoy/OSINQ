@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSINQ Network — Open Scientific Inquiry Network</title>
+  <meta name="description" content="A proposal for free scientific publishing, independent verification, and recognition for the people who make research more reliable.">
+  <meta name="author" content="Daniel Voigt Godoy">
+  <meta name="theme-color" content="#f6f5ee">
+  <link rel="canonical" href="https://osinq.org/">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OSINQ Network">
+  <meta property="og:title" content="OSINQ Network — Science is a process. Keep it open.">
+  <meta property="og:description" content="An open proposal for sharing, checking, and improving scientific evidence together.">
+  <meta property="og:url" content="https://osinq.org/">
+  <meta property="og:image" content="https://osinq.org/assets/evidence-network.webp">
+  <meta property="og:image:alt" content="An open ring woven from green glass fibers.">
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body class="home-page" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="OSINQ Network home"><span class="brand-mark" aria-hidden="true"></span><span>OSINQ <small>Network</small></span></a>
+      <div class="header-actions">
+        <a class="nav-cta" href="https://support.osinq.org/">Show support</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      </div>
+      <nav id="primary-nav" aria-label="Main navigation">
+        <a href="#problem">Why OSINQ</a>
+        <a href="#workflow">How it works</a>
+        <a href="#exchange">For researchers</a>
+        <a href="#safeguards">Trust &amp; integrity</a>
+        <a href="#ecosystem">Open science</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#whitepaper">Whitepaper</a>
+        <a href="#contribute">Contribute</a>
+        <a href="https://github.com/dvgodoy/OSINQ" aria-label="OSINQ on GitHub">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> A proposal for open science</p>
+        <h1 id="hero-title">Science is a process.<br><em>Keep it open.</em></h1>
+        <p class="hero-lead">Publishing a finding should open it up to scrutiny.</p>
+        <p class="hero-description">The Open Scientific Inquiry Network proposes a way for anyone to share research for free, have it checked by independent specialists, and earn credit for making the evidence stronger.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#example">Follow a research example</a>
+          <a class="button button-outline" href="#roadmap">See what we’d build first</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/evidence-network.webp" width="1000" height="1000" fetchpriority="high" alt="">
+      </div>
+    </section>
+
+    <section class="principles" aria-label="Core principles">
+      <div class="shell principles-grid">
+        <div><h2>Free to publish</h2><p>Share and read research without paying a fee.</p></div>
+        <div><h2>Independent verification</h2><p>See what was checked and what the evidence supports.</p></div>
+        <div><h2>Credit for the work</h2><p>Make reviews, reruns, and corrections worth doing.</p></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="problem" aria-labelledby="problem-title">
+      <header class="section-head split-head">
+        <h2 id="problem-title">Why science needs a change</h2>
+        <p>A researcher with a tight budget should be able to share a result. A statistician who catches an error should get credit for the work. OSINQ would separate publishing from verification so each can serve a different purpose.</p>
+      </header>
+      <dl class="change-grid">
+        <div><dt>Fees limit who can publish and read.</dt><dd>Make both free.</dd></div>
+        <div><dt>Review takes time and often goes unrewarded.</dt><dd>Recognize and compensate verification work.</dd></div>
+        <div><dt>Prestige can overshadow the evidence.</dt><dd>Use independent, author-blinded assessments.</dd></div>
+        <div><dt>Corrections and failed replications are easy to miss.</dt><dd>Link them to the finding they affect.</dd></div>
+      </dl>
+      <div class="stats" aria-label="Evidence on the current system">
+        <article><strong>100M+</strong><p>Estimated hours researchers spent on journal peer review worldwide in 2020.</p><a href="https://doi.org/10.1186/s41073-021-00118-2">Aczel et al., 2021</a></article>
+        <article><strong>&gt;50%</strong><p>Share of indexed papers published by the five largest publishers in 2013.</p><a href="https://doi.org/10.1371/journal.pone.0127502">Larivière et al., 2015</a></article>
+        <article><strong>6.5–16.9%</strong><p>Estimated share of review text substantially modified by LLMs across four AI conferences, depending on venue.</p><a href="https://proceedings.mlr.press/v235/liang24b.html">Liang et al., 2024</a></article>
+      </div>
+      <div class="accordions topic-details">
+        <details id="problems-osinq-addresses">
+          <summary>The problems OSINQ addresses</summary>
+          <div class="matrix">
+            <div class="matrix-head" aria-hidden="true"><span>Problem</span><span>OSINQ’s response</span></div>
+            <dl>
+              <div><dt>Paywalls, author fees, and concentrated ownership</dt><dd>Free public registration and reading. Libraries and repositories can host portable records. Funders support infrastructure and verification as distinct services.</dd></div>
+              <div><dt>Prestige bias, cronyism, and opaque reviewer selection</dt><dd>Randomly select among qualified peers after conflict screening. Require author blinding for every initial OSINQ review. Publish authorship and contribution credits once the initial assessments are finalized, regardless of the outcome. <a href="https://pubmed.ncbi.nlm.nih.gov/29138317/">Evidence on prestige bias</a></dd></div>
+              <div><dt>Unpaid, overloaded, and mismatched reviewers</dt><dd>Commission focused tasks for statisticians, domain experts, software reviewers, or reproducing teams. Pay or issue credits for completed work that meets the task rubric.</dd></div>
+              <div><dt>Slow, repeated reviews and binary verdicts</dt><dd>Register once. Attach reusable reviews to the exact version and claims they assess. Different readers can inspect different aspects of the same study.</dd></div>
+              <div><dt>Publication counts, impact factors, and citation gaming</dt><dd>Give no automatic credit for uploads. Ask hiring and funding panels to consider a short portfolio of substantive contributions and the evidence behind them. <a href="https://sfdora.org/read/">DORA declaration</a></dd></div>
+              <div><dt>Novelty bias, selective reporting, and fragmented results</dt><dd>Support optional time-stamped protocols and registered-report workflows. Label exploratory analyses, surface negative results, and group related work in versioned projects.</dd></div>
+              <div><dt>Fabrication, paper mills, and hidden evidence</dt><dd>Record provenance, screen for anomalies, and fund risk-based and random audits. Provide controlled access where data must remain private. Refer serious concerns to an independent process.</dd></div>
+              <div><dt>AI-assisted submission floods and superficial reviews</dt><dd>Apply no-fee anti-spam measures. Require specific, evidence-linked reviews and use AI to run checks that reviewers can inspect and repeat.</dd></div>
+              <div><dt>Corrections and failed replications are hard to find</dt><dd>Link revisions, competing analyses, and replications directly to the affected claims. Notify readers and dependent projects when the evidence changes.</dd></div>
+              <div><dt>Visibility follows venue and affiliation</dt><dd>Let readers choose feeds for emerging ideas, established findings, methods, or negative results. Reserve discovery space for relevant work awaiting review.</dd></div>
+            </dl>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="shell">
+        <header class="section-head split-head">
+          <h2 id="workflow-title">Follow a finding as it changes</h2>
+          <p>In OSINQ, the original claim, the checks it goes through, and later corrections remain linked. Here’s what that could look like for one study.</p>
+        </header>
+        <div class="case" id="example">
+          <header class="case-head"><div><p class="eyebrow">Hypothetical research example</p><h3>Can the gut microbiome predict response to a dietary intervention?</h3></div><p>A strong result weakens when reviewers find a flaw in the analysis. The numbers are illustrative.</p></header>
+          <div class="case-tabs" data-tabs aria-label="Research workflow stages" hidden>
+            <button type="button" id="tab-register" data-panel="stage-register">1. Register</button>
+            <button type="button" id="tab-check" data-panel="stage-check">2. Check</button>
+            <button type="button" id="tab-review" data-panel="stage-review">3. Review</button>
+            <button type="button" id="tab-revise" data-panel="stage-revise">4. Correct</button>
+            <button type="button" id="tab-replicate" data-panel="stage-replicate">5. Replicate</button>
+          </div>
+          <div class="case-panels">
+            <section class="case-panel" id="stage-register">
+              <div><h4>Register a claim and its evidence.</h4><p>A research team registers its claim, code, and analysis plan under a neutral ID. Its first analysis appears to predict dietary response well.</p></div>
+              <dl class="record"><div><dt>Record</dt><dd>Research object · v1.0</dd></div><div><dt>Reported AUROC</dt><dd>0.87 in the original cohort</dd></div><div><dt>Evidence state</dt><dd>Awaiting independent assessment</dd></div></dl>
+            </section>
+            <section class="case-panel" id="stage-check">
+              <div><h4>Run the workflow and check its assumptions.</h4><p>An AI assistant proposes a test. It finds that some participants appear in both training and evaluation, which can make a model look better than it is.</p></div>
+              <dl class="record"><div><dt>Check</dt><dd>Participant overlap across splits</dd></div><div><dt>Result</dt><dd>Overlap detected</dd></div><div><dt>Evidence state</dt><dd>Predictive claim flagged for review</dd></div></dl>
+            </section>
+            <section class="case-panel" id="stage-review">
+              <div><h4>Ask independent peers to assess the issue.</h4><p>A statistician confirms the flaw and asks the team to keep each participant in a single data split. A domain specialist clarifies what the model can tell us about dietary response.</p></div>
+              <dl class="record"><div><dt>Reports</dt><dd>Validation design and interpretation</dd></div><div><dt>Assignment</dt><dd>Conflict screened and author blinded</dd></div><div><dt>Evidence state</dt><dd>Specific limitation independently confirmed</dd></div></dl>
+            </section>
+            <section class="case-panel" id="stage-revise">
+              <div><h4>Correct the analysis and preserve the history.</h4><p>The authors correct the split. Another team reruns the analysis on the same data and gets the same lower score. Both versions remain citable and linked.</p></div>
+              <dl class="record"><div><dt>Record</dt><dd>Corrected analysis · v1.1</dd></div><div><dt>Reproduced AUROC</dt><dd>0.74 in the original cohort</dd></div><div><dt>Evidence state</dt><dd>Computationally reproduced</dd></div></dl>
+            </section>
+            <section class="case-panel" id="stage-replicate">
+              <div><h4>Test how far the result travels.</h4><p>A separate team tests the claim in a new cohort under a different intervention. Performance weakens again, showing where the original finding has limited reach.</p></div>
+              <dl class="record"><div><dt>Test</dt><dd>Independent cohort and intervention</dd></div><div><dt>Observed AUROC</dt><dd>0.58 in the external cohort</dd></div><div><dt>Evidence state</dt><dd>Limited generalizability</dd></div></dl>
+            </section>
+          </div>
+        </div>
+        <dl class="case-outcomes" aria-label="Illustrative AUROC scores at three stages">
+          <div><dt>Original result</dt><dd>0.87</dd></div>
+          <div><dt>After correction</dt><dd>0.74</dd></div>
+          <div><dt>In a new cohort</dt><dd>0.58</dd></div>
+        </dl>
+        <p class="score-note">The scores are AUROC, a measure of how well the model distinguishes people who respond to the intervention. A score of 0.50 is the chance benchmark.</p>
+        <div class="workflow-evidence ai-grid">
+          <div class="workflow-takeaway">
+            <h3>What the result can support</h3>
+            <p>The corrected analysis ran again on the same data and gave the same result. The test in a new cohort showed the model’s performance was much weaker in a different setting.</p>
+            <p>The original claim stays visible alongside the correction and the later evidence. A reader can see which version to use and where the finding may apply.</p>
+          </div>
+          <div class="audit">
+            <div class="audit-label"><span class="status-dot"></span> Example verification report</div>
+            <h3>Participant overlap detected</h3>
+            <dl><div><dt>Claim</dt><dd>Predictive performance · v1.0</dd></div><div><dt>Location</dt><dd><code>analysis/split.py</code></dd></div><div><dt>Evidence</dt><dd>Test output lists participant IDs shared across folds.</dd></div><div><dt>Next step</dt><dd>Rerun with participant-grouped splits.</dd></div><div><dt>Review status</dt><dd>Independently confirmed in the example</dd></div></dl>
+          </div>
+        </div>
+        <div class="accordions topic-details">
+          <details id="ai">
+            <summary id="ai-title">Where AI fits into verification</summary>
+            <div class="ai-uses">
+              <article><h3>Before publication</h3><p>Check citation existence, compare a protocol with the manuscript, locate claims and artifacts, and catch inconsistencies before a reviewer spends time on them.</p></article>
+              <article><h3>During verification</h3><p>Suggest tests for leakage, rerun workflows in isolated environments, compare output against reported results, and explore sensitivity to alternative assumptions.</p></article>
+              <article><h3>As evidence accumulates</h3><p>Link corrections to affected claims, find contradictory evidence, and draft living literature summaries with source links and explicit uncertainty.</p></article>
+            </div>
+            <p class="ai-policy">Disclose material AI use. Log model, tool, and test versions. Keep confidential data in controlled environments and isolate submitted code. Treat model flags as leads, use deterministic tests where possible, and give researchers a way to challenge erroneous findings. Human contributors remain accountable for the reports they sign.</p>
+          </details>
+          <details id="evidence-links">
+            <summary>How readers would trace and find evidence</summary>
+            <p>Each claim can link to evidence that supports, challenges, or qualifies it. Readers could filter by topic, method, or evidence status, including negative results and research awaiting assessment. A correction would point to affected claims and notify projects that rely on them.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="exchange" aria-labelledby="exchange-title">
+      <header class="section-head split-head">
+        <h2 id="exchange-title">What changes for you</h2>
+        <p>Independent checks take time and expertise. OSINQ would make that work visible and give researchers a way to ask for the help they need.</p>
+      </header>
+      <div class="audience-grid">
+        <article class="feature mint"><h3>Researchers</h3><p>Share work for free and request a specialist check, from statistical design to a rerun of an analysis.</p></article>
+        <article class="feature"><h3>Reviewers</h3><p>Earn citable credit, payment, or reciprocal review credits for completing a defined task.</p></article>
+        <article class="feature"><h3>Readers</h3><p>See which findings held up, which changed, and what remains uncertain.</p></article>
+        <article class="feature"><h3>Early-career scientists</h3><p>Build a record of substantive contributions that hiring and funding panels can inspect.</p></article>
+        <article class="feature"><h3>Institutions and funders</h3><p>Evaluate a short portfolio of contributions alongside the evidence for each one.</p></article>
+        <article class="feature"><h3>Research software developers</h3><p>Get attributed credit when your tools, tests, or reruns make a result easier to verify.</p></article>
+      </div>
+      <p class="exchange-note">The exchange would be peer to peer. A researcher could use credits earned from a previous review to ask a statistician to check a new analysis. A team with a budget could fund the same task directly, and a shared pool could cover checks that would otherwise go unfunded.</p>
+      <div class="accordions topic-details">
+        <details id="review-credits">
+          <summary>How paid checks and review credits would work</summary>
+          <div class="exchange-process">
+            <ol>
+              <li><span class="step-number" aria-hidden="true">1</span><strong>Scope and fund.</strong> Define the work and deposit the agreed fee or reserve credits.</li>
+              <li><span class="step-number" aria-hidden="true">2</span><strong>Match independently.</strong> Draw from qualified, available peers after private conflict screening. Reviewers receive a blinded submission and neither side chooses the match.</li>
+              <li><span class="step-number" aria-hidden="true">3</span><strong>Deliver and release.</strong> A rubric checks completion and scope. Escrow releases the fee to the reviewer regardless of the result. An independent panel handles disputes.</li>
+            </ol>
+          </div>
+          <div class="callout"><strong>Credits pay for reviewers’ time.</strong> Earn credits through completed checks and redeem them for checks on your own work. Credits are non-transferable and carry no governance rights or cash redemption. Starter and subsidized credits give new and underfunded researchers a route to review. A protected pool would fund checks of consequential or overlooked work. Crowd-funding could also pay for a defined check, with the same independence rules.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section shell trust-section" id="safeguards" aria-labelledby="safeguards-title">
+      <header class="section-head split-head">
+        <h2 id="safeguards-title">What keeps verification trustworthy?</h2>
+        <p>Compensating reviewers creates a new incentive. The proposed rules protect reviewers’ independence and give researchers a way to challenge decisions.</p>
+      </header>
+      <div class="accordions trust-questions">
+        <details>
+          <summary>Can someone buy a favorable review?</summary>
+          <p>Payment is tied to completing the task as agreed. A confirmation, a criticism, and an inconclusive finding qualify for the same reward. Discovery rankings exclude payment and volume. Final assessments identify who commissioned formal checks, and competing assessments can coexist. An independently funded pool would help work get checked even when an author cannot pay.</p>
+        </details>
+        <details id="author-blinding">
+          <summary>How would OSINQ prevent favoritism between authors and reviewers?</summary>
+          <p>A separate team verifies identities and screens for conflicts such as co-authorship, shared affiliations, supervisory ties, or repeated reciprocal matches. OSINQ randomly selects among eligible reviewers and audits unusual patterns. Authors cannot opt out of blinding for initial OSINQ reviews.</p>
+          <p>Names, affiliations, identity-bearing links, and avoidable clues stay out of reviewer packets until the initial assessments are finalized. Public preprints and recognizable datasets can still reveal authorship. Reviewers report recognition privately so compromised blinding can be documented. Author and contributor credits are released alongside finalized assessments regardless of the findings. Reviewers can use verified pseudonyms.</p>
+        </details>
+        <details>
+          <summary>What prevents low-quality submission floods?</summary>
+          <p>Verify submitter identity, provide a route for independent researchers, and apply adaptive rate limits and minimum metadata requirements without charging a fee. Group near-duplicates and related outputs. Appeal mechanisms cover spam and malformed-record decisions. Early-stage work can remain citable as awaiting assessment.</p>
+        </details>
+        <details>
+          <summary>What happens when AI gets something wrong?</summary>
+          <p>AI flags leads that people can inspect. Material findings need a traceable source, a repeatable test, or a signed human assessment. Researchers can challenge mistakes, and reviewers remain accountable for the reports they sign. Tool and test versions are logged.</p>
+        </details>
+        <details>
+          <summary>How would confidential research data be protected?</summary>
+          <p>Use controlled environments for sensitive data, isolate submitted code, and share only the material each reviewer needs. Protect identities and keep unsubstantiated integrity allegations confidential during triage. Document which inputs an independent team had permission to inspect.</p>
+        </details>
+        <details>
+          <summary>How would OSINQ investigate possible fabrication?</summary>
+          <p>Link artifacts to their acquisition and processing records, run provenance and anomaly checks, and follow up on leads through risk-based and random audits. Matching a file’s checksum establishes file integrity. Authentication of the underlying research requires independent evidence.</p>
+        </details>
+        <details>
+          <summary>Who would oversee the network?</summary>
+          <p>Researchers, reviewers, libraries, and the public would help set shared rules. Independent panels address disputes and abuse. Repositories could operate interoperable nodes using signed reports, portable records, and public audit summaries. Allocation rules and audits would be public, with funding decisions separate from scientific judgments.</p>
+        </details>
+        <details>
+          <summary>Can researchers challenge an unfair assessment?</summary>
+          <p>Give affected people notice, a chance to respond, and an independent appeal. Record upheld corrections alongside the relevant version, and handle sanctions through a documented process. A contested report remains attributable to its authors.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="shell">
+        <header class="section-head split-head">
+          <h2 id="ecosystem-title">Build on what open science already does</h2>
+          <p>OSINQ would connect work across existing platforms. A finding could link to its original files, an independent check, and a citable record for the people who did that work.</p>
+        </header>
+        <div class="ecosystem-grid">
+          <article class="feature"><h3>Research stays with its repositories</h3><p>Link a preprint on <a href="https://arxiv.org/">arXiv</a> or <a href="https://www.biorxiv.org/">bioRxiv</a> to the exact code or data archived in <a href="https://zenodo.org/">Zenodo</a>.</p></article>
+          <article class="feature"><h3>Reviews follow the version they assessed</h3><p>Connect eligible assessments from <a href="https://peercommunityin.org/">Peer Community In</a> or <a href="https://prereview.org/">PREreview</a> to specific findings and follow-up checks.</p></article>
+          <article class="feature"><h3>Credit can travel with the evidence</h3><p>Give hiring and funding panels concrete contributions to inspect, in the spirit of <a href="https://sfdora.org/read/">DORA</a> and <a href="https://coara.org/agreement/the-agreement-full-text/">CoARA</a>.</p></article>
+        </div>
+        <p class="section-note">These are proposed connections. Sharing records would depend on permissions, available metadata, and the participating services’ terms.</p>
+        <div class="accordions topic-details">
+          <details id="ecosystem-comparison">
+            <summary>See the full comparison with existing projects</summary>
+            <div class="matrix eco-matrix">
+              <div class="matrix-head" aria-hidden="true"><span>Existing contribution</span><span>Where OSINQ could add value</span></div>
+              <dl>
+                <div><dt><a href="https://arxiv.org/">arXiv</a>, <a href="https://www.biorxiv.org/">bioRxiv</a>, <a href="https://zenodo.org/">Zenodo</a>, and <a href="https://osf.io/">OSF</a><small>Preprints, archived artifacts, and study registration.</small></dt><dd>Start with work already deposited. Use persistent identifiers to connect a study plan, manuscript, code, and results to independent reports without duplicating repository services.</dd></div>
+                <div><dt><a href="https://elifesciences.org/about/peer-review">eLife</a>, <a href="https://peercommunityin.org/">Peer Community In</a>, and <a href="https://prereview.org/">PREreview</a><small>Public evaluation and preprint review communities.</small></dt><dd>Link eligible public assessments to exact versions. Add scoped paid or reciprocal checks, citable contribution records, and reproducible test artifacts for use across services.</dd></div>
+                <div><dt><a href="https://pubpeer.com/">PubPeer</a> and <a href="https://www.cos.io/initiatives/registered-reports">Registered Reports</a><small>Post-publication scrutiny and review before results are known.</small></dt><dd>Link relevant commentary, corrections, and prior protocols to specific claims. Route substantive technical questions to independent reproduction or audit workflows.</dd></div>
+                <div><dt><a href="https://www.octopus.ac/">Octopus</a> and <a href="https://openscience.network/blog/openscience_network/">Open Science Network</a><small>Modular research records and federated scholarly communication.</small></dt><dd>Explore exchanging links between citable research modules and independent assessments. Add reviewer matching, claims with version histories, and outcomes that discovery tools can use.</dd></div>
+                <div><dt><a href="https://notify.coar-repositories.org/">COAR Notify</a> and <a href="https://www.researchobject.org/ro-crate/">RO-Crate</a><small>Repository notifications and machine-readable research packaging.</small></dt><dd>Test notifications to link reviews across repositories and bundle workflow inputs and outputs so independent teams can rerun and inspect checks.</dd></div>
+                <div><dt><a href="https://www.researchhub.foundation/peer-review">ResearchHub</a> and <a href="https://arxiv.org/abs/2101.09378">Ants-Review</a><small>Operational review rewards and a proposal for anonymous review bounties.</small></dt><dd>Test compensation through standard escrow and non-transferable credits. Use independent matching and a publicly inspectable task rubric for releasing rewards.</dd></div>
+                <div><dt><a href="https://sfdora.org/read/">DORA</a> and <a href="https://coara.org/agreement/the-agreement-full-text/">CoARA</a><small>Principles and commitments for responsible research assessment.</small></dt><dd>Give committees an inspectable portfolio of who contributed to the research, which claims were verified, and which outputs others could reuse.</dd></div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" aria-labelledby="pilot-title">
+      <div class="section pilot" id="pilot">
+        <div class="shell">
+          <header class="section-head split-head">
+            <h2 id="pilot-title">Start with a pilot we can measure</h2>
+            <p>Work with consenting teams to rerun selected results from computational biology preprints. Measure which errors independent checks catch, how often they raise false alarms, and how much reviewer time they take.</p>
+          </header>
+          <p class="pilot-benchmark">Compare conventional review with AI-assisted specialist checks on matched studies, including clean workflows and known errors. Publish what reviewers confirmed, which flags were wrong, which outputs could be reproduced, and what each check took in time and cost. Use those outcomes to decide what to build next.</p>
+          <p class="pilot-status"><strong>Current status.</strong> OSINQ is a proposal with a <strong>test-only proof of concept</strong>. You can <a href="https://bundles.osinq.org/">try the Palmer Penguins example</a> and optionally archive a test result in Zenodo Sandbox. The roadmap describes possible future services.</p>
+          <div class="accordions topic-details">
+            <details id="pilot-evaluation">
+              <summary>How we’d evaluate the pilot</summary>
+              <div class="pilot-plan">
+                <article><h3>Scope</h3><p>Verify dependencies, rerun selected outputs, and test common validation errors against the same set of research objects.</p></article>
+                <article><h3>Evaluation</h3><p>Predefine the assessment rubric. Match or randomly allocate studies across review approaches, and prevent reviewers from seeing both assessments of the same paper in the main comparison.</p></article>
+                <article><h3>Outcomes</h3><p>Track confirmed errors, false positives, reproducibility, turnaround, cost, and reviewer workload. Measure how often blinding is compromised, test for prestige bias, and track review access and discovery across institutions and career stages.</p></article>
+                <article><h3>What would guide expansion</h3><p>Publish the pilot results, limitations, and failures. Follow corrections, independent replications, and reuse over time. Use those outcomes to decide which services to expand and which need redesign.</p></article>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="section shell roadmap">
+        <header class="section-head split-head">
+          <h2 id="roadmap-title">From the first check to an open network</h2>
+          <p>Each phase has a testable milestone. The practical aim is a research record that can be inspected and carried between repositories.</p>
+        </header>
+        <ol class="roadmap-phases" role="list" aria-label="Proposed rollout phases">
+          <li class="feature mint"><span class="feature-label">Phase 1</span><h3>Verify existing preprints</h3><p>Trace each checked claim to a specific source or report.</p></li>
+          <li class="feature"><span class="feature-label">Phase 2</span><h3>Reproduce selected results</h3><p>Let independent teams rerun the same frozen inputs and explain discrepancies.</p></li>
+          <li class="feature"><span class="feature-label">Phase 3</span><h3>Pay for scoped verification</h3><p>Test blinded assignment, review quality, compensation, and access.</p></li>
+          <li class="feature"><span class="feature-label">Phase 4</span><h3>Connect claims to evidence</h3><p>Show which findings and projects are affected by a correction.</p></li>
+          <li class="feature"><span class="feature-label">Phase 5</span><h3>Test recognition in practice</h3><p>Work with funders and institutions to evaluate contribution portfolios.</p></li>
+          <li class="feature"><span class="feature-label">Phase 6</span><h3>Open the full registry</h3><p>Let people publish research records and move them between interoperable services.</p></li>
+        </ol>
+        <p class="roadmap-next" id="workstreams-title"><a id="workstreams-note" href="whitepaper/OSINQ-Whitepaper.pdf#page=22">See development priorities in the whitepaper</a></p>
+      </div>
+    </section>
+
+    <section class="section resources" aria-labelledby="whitepaper-title">
+      <div class="shell">
+        <article class="feature whitepaper" id="whitepaper">
+          <p class="eyebrow">Technical whitepaper</p>
+          <h2 id="whitepaper-title">Open infrastructure for scientific verification</h2>
+          <p>The discussion draft covers the proposed rules, technical design, and the evidence OSINQ would need before expanding.</p>
+          <div class="actions">
+            <a class="button button-primary" href="whitepaper/OSINQ-Whitepaper.pdf">Read the PDF</a>
+            <a class="button button-outline" href="whitepaper/OSINQ-Whitepaper.tex" download>Download LaTeX source</a>
+          </div>
+          <p class="whitepaper-license">Share, translate, or adapt either file under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Credit Daniel Voigt Godoy and OSINQ Network and indicate changes.</p>
+          <div class="whitepaper-contribute" aria-labelledby="whitepaper-contribute-title">
+            <h3 id="whitepaper-contribute-title">Contribute to the whitepaper</h3>
+            <ul>
+              <li><a href="https://github.com/dvgodoy/OSINQ/issues/new?template=whitepaper-suggestion.md">Suggest a change</a></li>
+              <li><a href="https://github.com/dvgodoy/OSINQ/edit/main/docs/whitepaper/OSINQ-Whitepaper.tex">Propose an edit</a></li>
+              <li><a href="https://github.com/dvgodoy/OSINQ/blob/main/CONTRIBUTING.md">Contribution guide</a></li>
+            </ul>
+          </div>
+          <div class="share" data-share data-share-title="OSINQ Network technical whitepaper" data-share-path="/whitepaper/OSINQ-Whitepaper.pdf" role="group" aria-label="Share the OSINQ whitepaper">
+            <div class="share-actions">
+              <span class="share-label">Share the paper</span>
+              <button type="button" class="button button-outline" data-native-share hidden>Share</button>
+              <button type="button" class="button button-outline" data-copy-link hidden>Copy link</button>
+              <a class="button button-outline" href="mailto:?subject=OSINQ%20Network%20technical%20whitepaper&amp;body=https%3A%2F%2Fosinq.org%2Fwhitepaper%2FOSINQ-Whitepaper.pdf">Email</a>
+              <a class="button button-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fosinq.org%2F%23whitepaper" target="_blank" rel="noopener noreferrer" aria-label="Share the OSINQ whitepaper on LinkedIn">LinkedIn</a>
+              <a class="button button-outline" href="https://x.com/intent/tweet?text=OSINQ%20Network%20technical%20whitepaper&amp;url=https%3A%2F%2Fosinq.org%2F%23whitepaper" target="_blank" rel="noopener noreferrer" aria-label="Share the OSINQ whitepaper on X">X</a>
+              <a class="button button-outline" href="https://bsky.app/intent/compose?text=OSINQ%20Network%20technical%20whitepaper%20https%3A%2F%2Fosinq.org%2Fwhitepaper%2FOSINQ-Whitepaper.pdf" target="_blank" rel="noopener noreferrer">Bluesky</a>
+            </div>
+            <p class="share-status" data-share-status role="status"></p>
+            <label class="share-fallback" data-copy-fallback hidden>Whitepaper link <input type="url" readonly></label>
+          </div>
+        </article>
+        <section class="source-details" id="sources" aria-labelledby="sources-title">
+          <h3 id="sources-title">Evidence and precedents</h3>
+          <ul class="source-grid">
+            <li><a href="https://doi.org/10.1371/journal.pone.0127502">The oligopoly of academic publishers</a><span>Larivière, Haustein &amp; Mongeon · 2015</span></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/29138317/">Reviewer bias in single- versus double-blind review</a><span>Tomkins, Zhang &amp; Heavlin · 2017</span></li>
+            <li><a href="https://doi.org/10.1186/s41073-021-00118-2">Estimating the cost of peer review labor</a><span>Aczel, Szaszi &amp; Holcombe · 2021</span></li>
+            <li><a href="https://proceedings.mlr.press/v235/liang24b.html">AI-modified text in conference peer review</a><span>Liang et al. · 2024</span></li>
+            <li><a href="https://doi.org/10.1177/25152459211007467">Positive results in conventional and registered reports</a><span>Scheel, Schijen &amp; Lakens · 2021</span></li>
+            <li><a href="https://doi.org/10.24318/jtbG8IHL">Paper mills research report</a><span>COPE &amp; STM · 2022</span></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/40047491/">Financial incentives for peer review</a><span>Cotton et al. · 2025</span></li>
+            <li><a href="https://www.scienceeurope.org/our-resources/action-plan-for-diamond-open-access/">Action Plan for Diamond Open Access</a><span>Science Europe and partners · 2022</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="section participate" id="contribute" aria-labelledby="contribute-title">
+      <div class="shell">
+        <header class="section-head split-head">
+          <h2 id="contribute-title">Help shape OSINQ</h2>
+          <p>Daniel Voigt Godoy started OSINQ to make it easier to scrutinize findings and recognize the people who strengthen them. Researchers, reviewers, and repository teams can help decide what to test first.</p>
+        </header>
+        <div class="participation-grid">
+          <article class="feature mint"><h3>Show support</h3><p>Add your name to the public list using ORCID. It’s a show of support for the idea and carries no commitment.</p><a class="button button-primary" href="https://support.osinq.org/">Show support</a></article>
+          <article class="feature"><h3>Send feedback</h3><p>Share a question, a concern, or a suggestion through the contact form.</p><a class="button button-outline" href="https://support.osinq.org/contact">Send feedback</a></article>
+          <article class="feature"><h3>Collaborate on the pilot</h3><p>Propose a preprint or workflow, offer to rerun a check, or help define how the pilot should be evaluated.</p><a class="button button-outline" href="https://github.com/dvgodoy/OSINQ/issues/new?title=Phase%201%20pilot%20collaboration">Discuss the pilot on GitHub</a></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>OSINQ <small>Network</small></span></a><p>Open Scientific Inquiry Network</p></div>
+      <nav aria-label="Footer navigation"><a href="#workflow">How it works</a><a href="#contribute">Contribute</a><a href="#whitepaper">Whitepaper</a><a href="#sources">Sources</a><a href="https://support.osinq.org/contact">Contact</a><a href="privacy.html">Privacy policy</a><a href="data-policy.html">Data policy</a><a href="disclaimer.html">Disclaimer</a><a href="https://github.com/dvgodoy/OSINQ">GitHub</a></nav>
+    </div>
+    <div class="shell footer-licenses">
+      <p>Original site content © 2026 Daniel Voigt Godoy. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, except where otherwise noted. Credit Daniel Voigt Godoy and OSINQ Network.</p>
+      <p>Website code is available under the <a href="LICENSE">MIT License</a>. <a href="CONTENT-LICENSE.md">Licensing and attribution details</a></p>
+    </div>
+  </footer>
+</body>
+</html>

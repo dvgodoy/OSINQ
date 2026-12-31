@@ -1,0 +1,26 @@
+name = "osinq-bundles"
+main = "src/index.js"
+compatibility_date = "2026-12-30"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "bundles.osinq.org", custom_domain = true }]
+
+[vars]
+APP_ORIGIN = "https://bundles.osinq.org"
+ORCID_MODE = "production"
+ZENODO_MODE = "sandbox"
+
+[assets]
+directory = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "osinq-bundles"
+database_id = "4733c5a6-ea02-4070-a4a8-be2cd6eaf710"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/5 * * * *", "17 3 * * *"]
+
+[observability]
+enabled = false
